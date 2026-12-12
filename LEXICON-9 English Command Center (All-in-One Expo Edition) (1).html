@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEXICON-9 // Class IX English Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Midnight Slate & Electric Cyan/Amber Design System */
+    :root {
+      --bg-base: #060913;
+      --bg-panel: rgba(13, 20, 38, 0.85);
+      --border-glow: rgba(34, 211, 238, 0.22);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.1) 0%, transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.08) 0%, transparent 38%),
+        linear-gradient(rgba(30, 41, 59, 0.28) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.28) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake { animation: shake 0.35s ease-in-out; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #060913; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+    /* Dedicated Clean A4 Print Layout for Expo Poster */
+    @media print {
+      body * { visibility: hidden !important; }
+      #printablePosterArea, #printablePosterArea * { visibility: visible !important; }
+      #printablePosterArea {
+        position: fixed !important;
+        inset: 0 !important;
+        margin: auto !important;
+        width: 100% !important;
+        max-width: 680px !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 4px solid #0f172a !important;
+        box-shadow: none !important;
+        padding: 36px !important;
+        border-radius: 20px !important;
+      }
+      #printablePosterArea .print-dark { color: #0f172a !important; }
+      #printablePosterArea .print-sub { color: #334155 !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- TOP COMMAND BAR -->
+  <header class="sticky top-0 z-40 glass-card border-b border-cyan-500/25 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/25">
+          <svg class="w-6 h-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-mono font-extrabold text-base sm:text-lg tracking-wider text-white">LEXICON-9</h1>
+            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">CBSE IX ALL-IN-ONE</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Zero-Dependency School Expo English Simulator, Companion & Studio</p>
+        </div>
+      </div>
+
+      <!-- Status Controls & Quick Poster Trigger -->
+      <div class="flex items-center gap-2.5 sm:gap-4">
+        <button onclick="openPosterModal()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-mono font-bold flex items-center gap-1.5 transition">
+          <span>🖼️</span> <span class="hidden sm:inline">View Expo Poster</span><span class="sm:hidden">Poster</span>
+        </button>
+
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Toggle Synth Audio" class="p-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400 text-cyan-400 transition">
+          <span id="soundIconText" class="text-xs font-mono font-bold">🔊 ON</span>
+        </button>
+
+        <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-slate-400">XP:</span>
+          <span id="globalXpDisplay" class="font-bold text-emerald-400">500</span>
+          <span class="text-slate-600">|</span>
+          <span id="globalRankDisplay" class="font-bold text-amber-400">SCHOLAR</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNIFIED 7-MODULE NAVIGATION STRIP -->
+    <nav class="max-w-7xl mx-auto mt-3 pt-2.5 border-t border-slate-800/90 flex items-center gap-2 overflow-x-auto pb-1">
+      <button onclick="switchModule('grammar')" data-mod="grammar" class="mod-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/50">
+        <span>🛸</span> 1. All-in-One Grammar Lab
+      </button>
+      <button onclick="switchModule('error')" data-mod="error" class="mod-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-white">
+        <span>⚡</span> 2. Error Correction Arena
+      </button>
+      <button onclick="switchModule('literature')" data-mod="literature" class="mod-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-white">
+        <span>📚</span> 3. Literature Companion
+      </button>
+      <button onclick="switchModule('poetic')" data-mod="poetic" class="mod-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-white">
+        <span>🎭</span> 4. Poetic Devices Studio
+      </button>
+      <button onclick="switchModule('writing')" data-mod="writing" class="mod-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-white">
+        <span>✍️</span> 5. Writing Skills Architect
+      </button>
+      <button onclick="switchModule('speaking')" data-mod="speaking" class="mod-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-white">
+        <span>🎙️</span> 6. Speaking & ASL Studio
+      </button>
+      <button onclick="switchModule('expo')" data-mod="expo" class="mod-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-white">
+        <span>📱</span> 7. QR Poster & Leaderboard
+      </button>
+    </nav>
+  </header>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-card border-cyan-400/60 px-4 py-3 rounded-2xl flex items-center gap-3 shadow-2xl">
+      <span id="toastIcon" class="text-xl">✨</span>
+      <div>
+        <div id="toastTitle" class="text-xs font-mono font-bold uppercase text-cyan-300">Notice</div>
+        <div id="toastMsg" class="text-xs text-slate-200">Completed.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN POSTER VIEW MODAL (Fixes "View Poster" preview everywhere) -->
+  <div id="posterPreviewModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-xl w-full space-y-4 my-auto">
+      <div class="flex items-center justify-between no-print">
+        <span class="text-xs font-mono uppercase tracking-wider text-cyan-300">Expo Booth Poster Preview (Print & Export Ready)</span>
+        <button onclick="closePosterModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-400 text-xs font-mono text-white transition">
+          ✕ Close Preview
+        </button>
+      </div>
+
+      <!-- Printable Poster Card -->
+      <div id="printablePosterArea" class="rounded-3xl bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 border-2 border-cyan-400/60 p-6 sm:p-8 text-center space-y-5 shadow-2xl">
+        <!-- Custom SVG Emblem Logo -->
+        <div class="flex justify-center">
+          <div class="w-16 h-16 rounded-2xl bg-slate-950 border-2 border-cyan-400 flex items-center justify-center shadow-lg">
+            <svg class="w-10 h-10 text-cyan-400" viewBox="0 0 64 64" fill="none">
+              <path d="M10 18C18 14 26 16 32 20C38 16 46 14 54 18V46C46 42 38 44 32 48C26 44 18 42 10 46V18Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M32 20V48" stroke="#f59e0b" stroke-width="2.5"/>
+              <polygon points="32,7 41,22 32,18 23,22" fill="#f59e0b"/>
+              <circle cx="32" cy="32" r="4.5" fill="#10b981"/>
+            </svg>
+          </div>
+        </div>
+
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-[10px] font-mono font-bold uppercase tracking-widest text-amber-300 print-dark">
+            SCAN QR CODE WITH PHONE CAMERA TO LAUNCH APP
+          </span>
+          <h2 id="modalPosterTitle" class="font-mono text-2xl sm:text-3xl font-black tracking-wider text-white print-dark mt-2">
+            LEXICON-9
+          </h2>
+          <p id="modalPosterSubtitle" class="text-xs font-mono text-slate-300 print-sub mt-1">
+            Class IX English Interactive Command Center • School Expo
+          </p>
+        </div>
+
+        <!-- Crisp Offline Canvas QR Matrix -->
+        <div class="flex justify-center">
+          <div class="p-4 rounded-2xl bg-white border-4 border-cyan-400 shadow-xl inline-block">
+            <canvas id="modalQrCanvas" width="200" height="200" class="block"></canvas>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-[10px] font-mono text-slate-300 print-sub pt-1">
+          <div class="p-2 rounded-xl bg-slate-900/80 border border-slate-800">🛸 Grammar Physics</div>
+          <div class="p-2 rounded-xl bg-slate-900/80 border border-slate-800">⚡ Error Arcade</div>
+          <div class="p-2 rounded-xl bg-slate-900/80 border border-slate-800">📚 Lit & Poetry Lab</div>
+        </div>
+
+        <p id="modalPosterUrlText" class="text-[11px] font-mono text-cyan-300 print-dark break-all">
+          https://lexicon-9.netlify.app
+        </p>
+      </div>
+
+      <!-- Export & Print Action Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 no-print">
+        <button onclick="window.print()" class="py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition">
+          <span>🖨️</span> Print Poster (A4)
+        </button>
+        <button onclick="downloadFullPosterPng()" class="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition">
+          <span>🖼️</span> Save Poster PNG
+        </button>
+        <button onclick="downloadQrOnlyPng()" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-xs flex items-center justify-center gap-2 transition">
+          <span>⬇️</span> Save QR Code PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6">
+
+    <!-- =================================================================== -->
+    <!-- MODULE 1: ALL-IN-ONE GRAMMAR LAB                                    -->
+    <!-- =================================================================== -->
+    <section id="mod-grammar" class="mod-section space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-mono text-xl sm:text-2xl font-extrabold text-white">
+            <span class="text-cyan-400">01 //</span> All-in-One Class IX Grammar Lab
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">Interactive Physics Preposition & Tense Simulator + Complete CBSE Class 9 Grammar Rules & Practice Drills in one unified workspace.</p>
+        </div>
+
+        <!-- Unified Sub-Tabs inside Grammar Lab -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-700">
+          <button id="gramSubSimBtn" onclick="setGrammarSubTab('sim')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition">
+            🛸 Physics & Tense Simulator
+          </button>
+          <button id="gramSubRulesBtn" onclick="setGrammarSubTab('rules')" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+            📘 Complete Grammar Handbook & Drills
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW A: PHYSICS PREPOSITION & TENSE SIMULATOR -->
+      <div id="gramSubSimView" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 glass-card rounded-2xl p-4 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+              <button id="simModePrepBtn" onclick="setSimMode('preposition')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition">
+                Preposition Vectors
+              </button>
+              <button id="simModeTenseBtn" onclick="setSimMode('tense')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                Tense Timeline
+              </button>
+            </div>
+            <span id="simCoordReadout" class="text-[11px] font-mono text-cyan-300">VECTOR: [X: 0, Y: 0]</span>
+          </div>
+
+          <div class="relative w-full h-72 sm:h-80 rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <canvas id="simCanvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="mt-4 p-4 rounded-xl bg-slate-900/95 border border-cyan-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-mono uppercase text-slate-400">Live Synthesized Sentence</div>
+              <p id="simLiveSentence" class="text-sm sm:text-base font-semibold text-white mt-0.5"></p>
+            </div>
+            <button onclick="appState.simAnimProgress = 0; playTone('click');" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-mono font-bold whitespace-nowrap transition">
+              ↻ Replay Motion
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div id="prepControls" class="space-y-3">
+            <label class="text-xs font-mono uppercase text-cyan-300 block">Select Spatial Preposition</label>
+            <div class="grid grid-cols-2 gap-2" id="prepButtonGrid"></div>
+          </div>
+
+          <div id="tenseControls" class="space-y-4 hidden">
+            <div>
+              <label class="text-xs font-mono uppercase text-amber-300 block mb-2">1. Time Dimension</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="selectTenseTime('past')" data-time="past" class="tense-time-btn py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900 text-slate-300">PAST</button>
+                <button onclick="selectTenseTime('present')" data-time="present" class="tense-time-btn py-2 rounded-xl text-xs font-bold border border-amber-500 bg-amber-500/20 text-amber-300">PRESENT</button>
+                <button onclick="selectTenseTime('future')" data-time="future" class="tense-time-btn py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900 text-slate-300">FUTURE</button>
+              </div>
+            </div>
+            <div>
+              <label class="text-xs font-mono uppercase text-amber-300 block mb-2">2. Aspect</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="selectTenseAspect('simple')" data-aspect="simple" class="tense-aspect-btn py-2 rounded-xl text-xs font-bold border border-amber-500 bg-amber-500/20 text-amber-300">SIMPLE</button>
+                <button onclick="selectTenseAspect('continuous')" data-aspect="continuous" class="tense-aspect-btn py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900 text-slate-300">CONTINUOUS</button>
+                <button onclick="selectTenseAspect('perfect')" data-aspect="perfect" class="tense-aspect-btn py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900 text-slate-300">PERFECT</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
+            <span id="simRuleTitle" class="text-xs font-mono font-bold text-emerald-400 block">RULE</span>
+            <p id="simRuleDesc" class="text-xs text-slate-300 leading-relaxed"></p>
+            <div class="pt-2 border-t border-slate-800">
+              <span class="text-[10px] font-mono text-slate-400 uppercase block">Grammar Formula:</span>
+              <code id="simRuleFormula" class="text-xs font-mono text-cyan-300"></code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW B: COMPLETE CBSE CLASS 9 GRAMMAR HANDBOOK & INTERACTIVE DRILLS -->
+      <div id="gramSubRulesView" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 glass-card rounded-2xl p-4 space-y-2">
+          <span class="text-xs font-mono uppercase text-cyan-300 block px-1">All CBSE Class IX Grammar Topics</span>
+          <div id="grammarTopicList" class="space-y-1.5"></div>
+        </div>
+
+        <div class="lg:col-span-8 glass-card rounded-2xl p-5 space-y-4">
+          <div class="border-b border-slate-800 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">CBSE SYLLABUS CORE</span>
+              <h3 id="gramTopicTitle" class="text-lg sm:text-xl font-bold text-white mt-1">Tenses & Time Sequence</h3>
+            </div>
+            <span id="gramTopicFormulaBadge" class="text-xs font-mono px-3 py-1 rounded-xl bg-slate-950 border border-slate-700 text-amber-300">S + V2 / had + V3</span>
+          </div>
+
+          <div id="gramRulesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+
+          <!-- Instant Topic Mini-Drill -->
+          <div class="p-4 rounded-xl bg-slate-950/90 border border-emerald-500/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-emerald-400 uppercase">⚡ Quick Concept Check (+35 XP)</span>
+              <button onclick="nextGrammarDrill()" class="text-xs font-mono text-cyan-300 hover:underline">Next Question →</button>
+            </div>
+            <p id="gramDrillQuestion" class="text-sm font-medium text-white"></p>
+            <div id="gramDrillOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+            <p id="gramDrillFeedback" class="text-xs text-slate-400"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 2: ERROR CORRECTION ARENA (ALL-IN-ONE)                       -->
+    <!-- =================================================================== -->
+    <section id="mod-error" class="mod-section hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-mono text-xl sm:text-2xl font-extrabold text-white">
+            <span class="text-emerald-400">02 //</span> Error Correction & Editing Arena
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">Master CBSE Class 9 Editing, Omission, and Sentence Spot-the-Error challenges with instant rule diagnostics.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="errModeTokenBtn" onclick="setErrorMode('token')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition">
+            🎯 Spot & Patch Word
+          </button>
+          <button id="errModePassageBtn" onclick="setErrorMode('passage')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 transition">
+            📝 CBSE Editing Passage
+          </button>
+        </div>
+      </div>
+
+      <!-- MODE A: WORD-TOKEN ARCADE -->
+      <div id="errorTokenArena" class="glass-card rounded-2xl p-5 sm:p-7 border-emerald-500/25 space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800">
+            <div class="text-[10px] font-mono text-slate-400 uppercase">Score</div>
+            <div id="arcadeScore" class="font-mono text-xl font-bold text-emerald-400">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800">
+            <div class="text-[10px] font-mono text-slate-400 uppercase">Streak</div>
+            <div id="arcadeCombo" class="font-mono text-xl font-bold text-amber-400">1x 🔥</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800">
+            <div class="text-[10px] font-mono text-slate-400 uppercase">Accuracy</div>
+            <div id="arcadeAccuracy" class="font-mono text-xl font-bold text-cyan-400">100%</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800">
+            <div class="text-[10px] font-mono text-slate-400 uppercase">Category</div>
+            <div id="arcadeCurrentTopic" class="font-mono text-xs font-bold text-violet-300 mt-1">Concord</div>
+          </div>
+        </div>
+
+        <div class="text-center space-y-5">
+          <p class="text-xs sm:text-sm text-slate-300">Step 1: Tap the <span class="text-rose-400 font-bold">grammatically incorrect word</span> in the sentence:</p>
+          <div id="arcadeSentenceTokens" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 py-2"></div>
+
+          <div id="arcadeOptionsPanel" class="hidden max-w-xl mx-auto p-4 rounded-2xl bg-slate-900 border border-cyan-500/35 space-y-3">
+            <div class="text-xs font-mono text-cyan-300 uppercase">Step 2: Choose the accurate correction</div>
+            <div id="arcadeOptionsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <div id="arcadeFeedbackBox" class="hidden max-w-2xl mx-auto p-4 rounded-xl border text-left space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="arcadeFeedbackTitle" class="text-xs font-mono font-bold uppercase">STATUS</span>
+              <button onclick="nextArcadeQuestion()" class="px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+                Next Sentence →
+              </button>
+            </div>
+            <p id="arcadeFeedbackExplanation" class="text-xs sm:text-sm text-slate-200"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE B: CBSE 4-LINE EDITING PASSAGE TABLE -->
+      <div id="errorPassageArena" class="hidden glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-mono uppercase text-amber-300">CBSE Exam Pattern: Error & Correction Table</span>
+            <p class="text-xs text-slate-400">Each line below has one error. Select the correct replacement for each line and verify your score.</p>
+          </div>
+          <select id="passageSelect" onchange="loadEditingPassage()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-cyan-300">
+            <option value="0">Passage 1: Artificial Intelligence in Schools</option>
+            <option value="1">Passage 2: Conservation of Mangroves</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-700 font-mono text-slate-400">
+                <th class="py-2.5 px-3">LINE</th>
+                <th class="py-2.5 px-3">PASSAGE TEXT</th>
+                <th class="py-2.5 px-3 text-rose-400">ERROR</th>
+                <th class="py-2.5 px-3 text-emerald-400">CORRECTION</th>
+              </tr>
+            </thead>
+            <tbody id="editingPassageBody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <span id="passageScoreReadout" class="text-xs font-mono text-slate-300">Select corrections for all 4 lines, then check answers.</span>
+          <button onclick="checkEditingPassage()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+            Verify All 4 Lines (+60 XP)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 3: LITERATURE COMPANION (ALL-IN-ONE)                         -->
+    <!-- =================================================================== -->
+    <section id="mod-literature" class="mod-section hidden space-y-5">
+      <div>
+        <h2 class="font-mono text-xl sm:text-2xl font-extrabold text-white">
+          <span class="text-violet-400">03 //</span> Class IX Literature Companion
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400">Complete chapter explorer across Beehive, Moments & Literature Reader with summaries, themes, character sketches, and extract MCQs.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Chapter Selector Sidebar -->
+        <div class="lg:col-span-4 glass-card rounded-2xl p-4 space-y-2">
+          <span class="text-xs font-mono uppercase text-violet-300 block px-1">Select Prose Chapter</span>
+          <div id="litChapterList" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Chapter Deep-Dive Panel -->
+        <div class="lg:col-span-8 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span id="litBookBadge" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/40">BEEHIVE // PROSE</span>
+              <h3 id="litChapterTitle" class="text-lg sm:text-xl font-bold text-white mt-1">The Fun They Had</h3>
+              <p id="litChapterAuthor" class="text-xs text-slate-400">By Isaac Asimov</p>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-right">
+              <div class="text-[10px] font-mono text-slate-400 uppercase">Central Message</div>
+              <div id="litMoralTag" class="text-xs font-bold text-amber-300">Human Warmth Over Machines</div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <span class="font-mono text-cyan-400 uppercase text-[11px] block mb-1">Concise Chapter Summary</span>
+            <p id="litSummaryText"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800">
+              <span class="font-mono text-emerald-400 uppercase text-[11px] block mb-1">Character Sketches</span>
+              <p id="litCharText" class="text-slate-300 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800">
+              <span class="font-mono text-amber-400 uppercase text-[11px] block mb-1">Key Exam Themes & Keywords</span>
+              <p id="litThemeText" class="text-slate-300 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Extract-Based MCQ -->
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-violet-500/35 space-y-2.5">
+            <div class="text-xs font-mono font-bold text-violet-300 uppercase">📖 Extract-Based Exam Check (+50 XP)</div>
+            <p id="litQuizQ" class="text-xs sm:text-sm font-semibold text-white"></p>
+            <div id="litQuizOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 4: POETIC DEVICES STUDIO (ALL-IN-ONE)                        -->
+    <!-- =================================================================== -->
+    <section id="mod-poetic" class="mod-section hidden space-y-5">
+      <div>
+        <h2 class="font-mono text-xl sm:text-2xl font-extrabold text-white">
+          <span class="text-pink-400">04 //</span> Poetic Devices & Rhyme Scheme Studio
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400">Interactive Class 9 poetry workbench: click highlighted poetic lines to decode Metaphor, Simile, Alliteration, Personification, Anaphora & Rhyme Schemes.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Poem Selector & Device Glossary -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="glass-card rounded-2xl p-4 space-y-2">
+            <span class="text-xs font-mono uppercase text-pink-300 block">Select Class IX Poem</span>
+            <div id="poemSelectorList" class="space-y-1.5"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 space-y-2 text-xs">
+            <span class="text-xs font-mono uppercase text-cyan-300 block">Quick Poetic Toolkit</span>
+            <div class="space-y-1.5 text-slate-300">
+              <p><strong class="text-pink-300">Metaphor:</strong> Direct comparison without "like/as".</p>
+              <p><strong class="text-cyan-300">Alliteration:</strong> Repetition of initial consonant sounds.</p>
+              <p><strong class="text-amber-300">Personification:</strong> Giving human traits to nature/objects.</p>
+              <p><strong class="text-emerald-300">Anaphora:</strong> Repeating a word at the start of consecutive lines.</p>
+              <p><strong class="text-violet-300">Enjambment:</strong> Sentence continuing to the next line without punctuation.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Stanza Analyzer -->
+        <div class="lg:col-span-8 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <h3 id="poemTitleDisplay" class="text-lg sm:text-xl font-bold text-white">The Road Not Taken</h3>
+              <p id="poemPoetDisplay" class="text-xs text-slate-400">Robert Frost</p>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-pink-500/15 border border-pink-500/40 text-xs font-mono text-pink-300">
+              Rhyme Scheme: <strong id="poemRhymeDisplay">ABAAB</strong>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="text-[11px] font-mono text-slate-400 uppercase">Tap any glowing phrase below to inspect its poetic device:</div>
+            <div id="poemStanzaBox" class="text-sm sm:text-base font-serif leading-loose text-slate-100"></div>
+          </div>
+
+          <div id="poemDeviceInspector" class="p-4 rounded-xl bg-pink-950/30 border border-pink-500/40 text-xs sm:text-sm text-pink-100">
+            Click any highlighted phrase in the stanza above to reveal the device name and exam explanation!
+          </div>
+
+          <!-- Device Identification Challenge -->
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-700 space-y-2.5">
+            <div class="text-xs font-mono font-bold text-amber-300 uppercase">🎯 Identify the Poetic Device (+45 XP)</div>
+            <p id="poemQuizPrompt" class="text-xs sm:text-sm text-white"></p>
+            <div id="poemQuizBtns" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 5: WRITING SKILLS ARCHITECT (ALL-IN-ONE)                     -->
+    <!-- =================================================================== -->
+    <section id="mod-writing" class="mod-section hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-mono text-xl sm:text-2xl font-extrabold text-white">
+            <span class="text-amber-400">05 //</span> All-in-One Writing Skills Architect
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">Every CBSE Class 9 writing format in one studio: Descriptive Paragraph, Diary Entry, Short Story, Notice, Letter to Editor & Analytical Paragraph.</p>
+        </div>
+      </div>
+
+      <!-- Format Tabs -->
+      <div class="flex flex-wrap gap-2" id="writingFormatBar"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="writingFormatHeading" class="text-xs font-mono uppercase text-amber-300 font-bold">FORMAT BLUEPRINT</span>
+            <div class="flex items-center gap-3 text-xs font-mono">
+              <span class="text-slate-400">WORDS: <strong id="writingWordCount" class="text-white">0</strong> / <span id="writingTargetWords">100</span></span>
+              <span id="writingStyleTag" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">CBSE IX</span>
+            </div>
+          </div>
+
+          <div id="writingStructurePills" class="flex flex-wrap gap-1.5"></div>
+
+          <textarea id="writingTextArea" oninput="updateWritingTelemetry()" rows="9" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none p-4 text-xs sm:text-sm font-mono text-slate-100 leading-relaxed"></textarea>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="resetWritingTemplate()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold transition">
+              ✨ Load Full-Marks Template
+            </button>
+            <button onclick="copyWritingText()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">
+              📋 Copy Draft (+20 XP)
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase text-cyan-300">Examiner Rubric Check</span>
+              <div class="inline-flex rounded-lg bg-slate-950 p-0.5 border border-slate-800">
+                <button id="btnViewModel" onclick="toggleWritingRubric('model')" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500 text-slate-950">Do's (Full Marks)</button>
+                <button id="btnViewPitfalls" onclick="toggleWritingRubric('pitfalls')" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400">Don'ts (Pitfalls)</button>
+              </div>
+            </div>
+            <div id="writingRubricBox" class="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 text-xs space-y-2"></div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-slate-400">Target Word-Count Gauge</span>
+              <span id="writingGaugePct" class="text-emerald-400 font-bold">100%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden">
+              <div id="writingGaugeBar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width: 100%;"></div>
+            </div>
+            <p id="writingExamTip" class="text-[11px] text-slate-400 pt-1"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 6: SPEAKING SKILLS & ASL STUDIO (ALL-IN-ONE)                 -->
+    <!-- =================================================================== -->
+    <section id="mod-speaking" class="mod-section hidden space-y-5">
+      <div>
+        <h2 class="font-mono text-xl sm:text-2xl font-extrabold text-white">
+          <span class="text-teal-400">06 //</span> Speaking Skills & CBSE ASL Studio
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400">Assessment of Speaking & Listening (ASL) booth trainer: topic prompt spinner, 60-second speech timer, structured cue cards, and live mic voice meter.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: Topic Spinner & 60s Pacing Timer -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase text-teal-300">ASL Topic Generator</span>
+            <button onclick="spinSpeakingPrompt()" class="px-3.5 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs transition">
+              🎲 Spin New Topic
+            </button>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-950 border border-teal-500/35 space-y-2">
+            <span id="aslCategoryBadge" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-teal-500/20 text-teal-300">EXTEMPORE // 1 MINUTE</span>
+            <h3 id="aslTopicTitle" class="text-base sm:text-lg font-bold text-white">Should AI Tutors Replace Traditional Classrooms?</h3>
+            <p id="aslCuePoints" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <!-- 60-Second Speech Pacing Timer -->
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-400 uppercase">Speech Pacing Timer</span>
+              <span id="aslPacingPhase" class="text-xs font-mono font-bold text-amber-300">READY (0-15s Hook • 15-45s Points • 45-60s Conclusion)</span>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <div id="aslTimerDisplay" class="font-mono text-3xl font-black text-white">01:00</div>
+              <div class="flex gap-2">
+                <button onclick="startAslTimer()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">▶ Start</button>
+                <button onclick="resetAslTimer()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition">↺ Reset</button>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden">
+              <div id="aslTimerBar" class="h-full bg-gradient-to-r from-teal-400 to-amber-400 transition-all duration-200" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Microphone Visualizer & Fluency Rubric -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase text-cyan-300">Live Voice Modulation & Confidence Meter</span>
+              <button id="micToggleBtn" onclick="toggleMicMeter()" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 font-bold text-xs transition">
+                🎙️ Enable Mic Test
+              </button>
+            </div>
+
+            <!-- Audio Waveform Bars -->
+            <div class="h-24 rounded-xl bg-slate-950 border border-slate-800 p-3 flex items-end justify-center gap-1.5" id="micVisualizerBars">
+              <!-- 16 bars injected via JS -->
+            </div>
+            <p id="micStatusText" class="text-[11px] font-mono text-slate-400 text-center">Click "Enable Mic Test" to visualize your speaking volume & clarity, or practice aloud with the timer.</p>
+          </div>
+
+          <!-- CBSE ASL 4-Pillar Self-Evaluation -->
+          <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-amber-300 uppercase">CBSE ASL Assessment Checklist</span>
+              <button onclick="completeSpeakingSession()" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
+                Claim +50 Speaking XP
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="accent-teal-400"> Clear pronunciation & word stress</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="accent-teal-400"> Cohesive linkers (However, Furthermore)</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-teal-400"> Confident eye contact & steady pace</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-teal-400"> Strong opening hook & summary</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 7: EXPO QR POSTER, ANALYTICS & LEADERBOARD                   -->
+    <!-- =================================================================== -->
+    <section id="mod-expo" class="mod-section hidden space-y-5">
+      <div>
+        <h2 class="font-mono text-xl sm:text-2xl font-extrabold text-white">
+          <span class="text-cyan-400">07 //</span> Offline QR Poster Studio, Telemetry & Leaderboard
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400">100% offline-rendered QR code poster (never blank!), image-based QR scanner, skill radar chart, and live visitor Hall of Fame.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- QR Generator & Scanner Card -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase text-cyan-300 font-bold">Booth QR Poster & Link Configurator</span>
+            <button onclick="openPosterModal()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
+              🖼️ Open Full Poster View
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="sm:col-span-2">
+              <label class="text-[11px] font-mono text-slate-400 block mb-1">Your Permanent App URL (Netlify / GitHub Pages)</label>
+              <input id="expoUrlInput" type="text" oninput="syncAllQrCodes()" value="https://lexicon-9.netlify.app" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-cyan-200 focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="text-[11px] font-mono text-slate-400 block mb-1">Poster Title</label>
+              <input id="expoTitleInput" type="text" oninput="syncAllQrCodes()" value="LEXICON-9" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="text-[11px] font-mono text-slate-400 block mb-1">Booth / Class Subtitle</label>
+              <input id="expoSubInput" type="text" oninput="syncAllQrCodes()" value="Class IX English Command Center • Expo" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+          </div>
+
+          <!-- Inline Live QR Preview + Quick Actions -->
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row items-center gap-4">
+            <div class="p-2.5 rounded-xl bg-white border-2 border-cyan-400 shrink-0">
+              <canvas id="inlineQrCanvas" width="132" height="132" class="block"></canvas>
+            </div>
+            <div class="space-y-2.5 text-center sm:text-left flex-1">
+              <div class="text-xs font-bold text-white">Offline Pure-JS QR Engine Active</div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">Generated locally inside your browser with zero external server dependency—guaranteed to display and print cleanly.</p>
+              <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                <button onclick="openPosterModal()" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-bold text-xs">View & Print Poster</button>
+                <button onclick="downloadFullPosterPng()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs border border-slate-600">Download Poster PNG</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- QR Challenge Token / Image Decoder -->
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/30 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold text-emerald-300 uppercase">📷 QR Token Scanner & Image Upload</span>
+              <div class="flex gap-2">
+                <label class="cursor-pointer px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+                  Upload QR Image
+                  <input type="file" accept="image/*" onchange="handleQrImageUpload(event)" class="hidden" />
+                </label>
+                <button onclick="simulateBonusScan()" class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold text-xs">
+                  ⚡ Scan Demo Token
+                </button>
+              </div>
+            </div>
+            <p id="qrScanStatusMsg" class="text-[11px] font-mono text-slate-300">Ready: Upload any QR image or click "Scan Demo Token" to unlock secret Expo XP.</p>
+          </div>
+        </div>
+
+        <!-- Telemetry Radar & Live Expo Leaderboard -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-4">
+            <svg id="radarChartSvg" viewBox="0 0 280 250" class="w-56 h-auto shrink-0"></svg>
+            <div class="flex-1 w-full space-y-2.5" id="skillBarsBox"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase text-amber-300 font-bold">🏆 Expo Visitor Hall of Fame</span>
+              <span class="text-xs font-mono text-emerald-400">Your XP: <strong id="lbYourXp">500</strong></span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="lbNameInput" type="text" maxlength="22" placeholder="Visitor / Judge Name..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+              <input id="lbRoleInput" type="text" maxlength="14" placeholder="Class / Role" class="sm:w-32 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+              <button onclick="addLeaderboardEntry()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs whitespace-nowrap">Log Score</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-slate-800 text-slate-400 font-mono">
+                    <th class="py-1.5 px-2">RANK</th>
+                    <th class="py-1.5 px-2">NAME</th>
+                    <th class="py-1.5 px-2">ROLE</th>
+                    <th class="py-1.5 px-2 text-right">XP</th>
+                  </tr>
+                </thead>
+                <tbody id="lbTableBody" class="divide-y divide-slate-800/60"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-3 px-4 text-center text-[11px] font-mono text-slate-500 no-print">
+    LEXICON-9 // CLASS IX ENGLISH COMMAND CENTER • OFFLINE-READY SCHOOL EXPO EDITION
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE SELF-CONTAINED APPLICATION & PURE-JS QR MATRIX ENGINE        -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. PURE-JAVASCRIPT QR CODE MATRIX GENERATOR (ZERO EXTERNAL DEPENDENCY)
+    //    Implements ISO/IEC 18004 Byte-mode QR encoding with Reed-Solomon ECC
+    // -----------------------------------------------------------------------
+    const PureQR = (function () {
+      const EXP = new Array(256), LOG = new Array(256);
+      for (let i = 0; i < 8; i++) EXP[i] = 1 << i;
+      for (let i = 8; i < 256; i++) EXP[i] = EXP[i - 4] ^ EXP[i - 5] ^ EXP[i - 6] ^ EXP[i - 8];
+      for (let i = 0; i < 255; i++) LOG[EXP[i]] = i;
+
+      function gmul(a, b) {
+        return (a === 0 || b === 0) ? 0 : EXP[(LOG[a] + LOG[b]) % 255];
+      }
+
+      function rsPoly(ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gmul(poly[j], EXP[i]);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsPoly(ecLen);
+        const res = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              res[i + j] ^= gmul(gen[j], coef);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      // Version table (Versions 1 to 6, ECC Level L: [totalCodewords, ecCodewords, dataCodewords, alignments])
+      const VERSIONS = [
+        null,
+        [26, 7, 19, []],
+        [44, 10, 34, [18]],
+        [70, 15, 55, [22]],
+        [100, 20, 80, [26]],
+        [134, 26, 108, [30]],
+        [172, 36, 136, [34]]
+      ];
+
+      function generateMatrix(text) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        let ver = 1;
+        while (ver <= 6 && bytes.length + 2 > VERSIONS[ver][2]) ver++;
+        if (ver > 6) {
+          bytes.length = VERSIONS[6][2] - 2;
+          ver = 6;
+        }
+
+        const [, ecLen, dataCap, aligns] = VERSIONS[ver];
+        const size = ver * 4 + 17;
+
+        // Build bitstream (Mode 0100 = Byte, 8-bit length)
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+        };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, 8);
+        bytes.forEach(b => pushBits(b, 8));
+        pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCW = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          dataCW.push(b);
+        }
+        const pads = [0xec, 0x11];
+        let pIdx = 0;
+        while (dataCW.length < dataCap) {
+          dataCW.push(pads[pIdx % 2]);
+          pIdx++;
+        }
+
+        const ecCW = rsEncode(dataCW, ecLen);
+        const fullCW = dataCW.concat(ecCW);
+        const fullBits = [];
+        fullCW.forEach(cw => {
+          for (let i = 7; i >= 0; i--) fullBits.push((cw >>> i) & 1);
+        });
+
+        const grid = Array.from({ length: size }, () => new Array(size).fill(null));
+        const isFunc = Array.from({ length: size }, () => new Array(size).fill(false));
+
+        const setMod = (r, c, val, func = true) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            grid[r][c] = val ? 1 : 0;
+            if (func) isFunc[r][c] = true;
+          }
+        };
+
+        // Finder patterns + separators
+        const placeFinder = (r0, c0) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const dark = inBox && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+              setMod(r0 + r, c0 + c, dark, true);
+            }
+          }
+        };
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        // Alignment pattern
+        aligns.forEach(a => {
+          for (let r = -2; r <= 2; r++) {
+            for (let c = -2; c <= 2; c++) {
+              const dark = Math.max(Math.abs(r), Math.abs(c)) !== 1;
+              setMod(a + r, a + c, dark, true);
+            }
+          }
+        });
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          setMod(6, i, i % 2 === 0, true);
+          setMod(i, 6, i % 2 === 0, true);
+        }
+
+        // Format info reservation + dark module
+        setMod(size - 8, 8, 1, true);
+        for (let i = 0; i < 9; i++) {
+          if (!isFunc[8][i]) setMod(8, i, 0, true);
+          if (!isFunc[i][8]) setMod(i, 8, 0, true);
+        }
+        for (let i = 0; i < 8; i++) {
+          setMod(8, size - 1 - i, 0, true);
+          setMod(size - 1 - i, 8, 0, true);
+        }
+
+        // Zigzag data placement with Mask 0 ((r + c) % 2 === 0)
+        let bitIdx = 0;
+        let up = true;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (let i = 0; i < size; i++) {
+            const r = up ? size - 1 - i : i;
+            for (let dc = 0; dc < 2; dc++) {
+              const c = col - dc;
+              if (!isFunc[r][c]) {
+                const rawBit = bitIdx < fullBits.length ? fullBits[bitIdx++] : 0;
+                const masked = rawBit ^ (((r + c) % 2 === 0) ? 1 : 0);
+                grid[r][c] = masked;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        // Format bits for ECC Level L (01) + Mask 0 (000) -> 0x77c4
+        const fmt = 0x77c4;
+        const fmtBits = [];
+        for (let i = 14; i >= 0; i--) fmtBits.push((fmt >>> i) & 1);
+        const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+        const coords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+        for (let i = 0; i < 15; i++) {
+          grid[coords1[i][0]][coords1[i][1]] = fmtBits[i];
+          grid[coords2[i][0]][coords2[i][1]] = fmtBits[i];
+        }
+
+        return grid;
+      }
+
+      function drawToCanvas(canvas, text) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const matrix = generateMatrix(text || 'https://lexicon-9.netlify.app');
+        const n = matrix.length;
+        const quiet = 2;
+        const total = n + quiet * 2;
+        const cell = canvas.width / total;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#060913';
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (matrix[r][c]) {
+              ctx.fillRect(
+                Math.floor((c + quiet) * cell),
+                Math.floor((r + quiet) * cell),
+                Math.ceil(cell),
+                Math.ceil(cell)
+              );
+            }
+          }
+        }
+      }
+
+      return { drawToCanvas };
+    })();
+
+    // -----------------------------------------------------------------------
+    // 2. GLOBAL STATE, AUDIO SYNTH & TOAST ENGINE
+    // -----------------------------------------------------------------------
+    const appState = {
+      xp: 500,
+      sound: true,
+      activeModule: 'grammar',
+      simMode: 'preposition',
+      selectedPrep: 'on',
+      tenseTime: 'present',
+      tenseAspect: 'simple',
+      simAnimProgress: 0,
+      arcade: { score: 0, combo: 1, attempts: 0, correct: 0, currentQ: null, selectedIdx: null, answered: false },
+      skills: { Grammar: 82, ErrorFix: 78, Literature: 80, Poetry: 76, Writing: 85, Speaking: 74 },
+      leaderboard: [
+        { name: 'Aarav Sharma', role: 'Class IX-A', xp: 940 },
+        { name: 'Dr. R. Meenakshi', role: 'Expo Judge', xp: 880 },
+        { name: 'Diya Nair', role: 'Class IX-B', xp: 760 },
+        { name: 'Karthik S.', role: 'Class IX-C', xp: 620 }
+      ]
+    };
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!appState.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(540, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.05);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now); osc.stop(now + 0.05);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now); osc.stop(now + 0.3);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(175, now);
+          osc.frequency.linearRampToValueAtTime(115, now + 0.22);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.22);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      appState.sound = !appState.sound;
+      document.getElementById('soundIconText').textContent = appState.sound ? '🔊 ON' : '🔇 OFF';
+      if (appState.sound) playTone('click');
+    }
+
+    function addXP(pts, skillKey) {
+      appState.xp += pts;
+      if (skillKey && appState.skills[skillKey] !== undefined) {
+        appState.skills[skillKey] = Math.min(100, appState.skills[skillKey] + 4);
+      }
+      document.getElementById('globalXpDisplay').textContent = appState.xp;
+      const lbXp = document.getElementById('lbYourXp');
+      if (lbXp) lbXp.textContent = appState.xp;
+
+      let rank = 'CADET';
+      if (appState.xp >= 1200) rank = 'GRANDMASTER';
+      else if (appState.xp >= 900) rank = 'COMMANDER';
+      else if (appState.xp >= 650) rank = 'SCHOLAR';
+      document.getElementById('globalRankDisplay').textContent = rank;
+    }
+
+    function showToast(title, msg, icon = '✨') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('translate-y-28', 'opacity-0');
+      setTimeout(() => banner.classList.add('translate-y-28', 'opacity-0'), 2800);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. MODULE SWITCHER
+    // -----------------------------------------------------------------------
+    function switchModule(modId) {
+      playTone('click');
+      appState.activeModule = modId;
+      document.querySelectorAll('.mod-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`mod-${modId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.mod-btn').forEach(btn => {
+        const active = btn.dataset.mod === modId;
+        btn.className = active
+          ? 'mod-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/50'
+          : 'mod-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-white';
+      });
+
+      if (modId === 'grammar') resizeSimCanvas();
+      if (modId === 'error' && !appState.arcade.currentQ) nextArcadeQuestion();
+      if (modId === 'expo') {
+        syncAllQrCodes();
+        renderTelemetry();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. MODULE 1: ALL-IN-ONE GRAMMAR LAB (PHYSICS SIM + COMPLETE HANDBOOK)
+    // -----------------------------------------------------------------------
+    const prepDefinitions = {
+      on: { label: 'ON', sentence: 'The LEX-drone hovers <span class="text-cyan-400 underline">on</span> the energy crate.', title: 'PREPOSITION OF SURFACE CONTACT', desc: '"On" denotes contact with the upper surface of an object.', formula: 'Subject + Verb + ON + Surface Noun' },
+      in: { label: 'IN', sentence: 'The LEX-drone is sealed <span class="text-cyan-400 underline">in</span> the containment cube.', title: 'PREPOSITION OF ENCLOSURE', desc: '"In" denotes position inside an enclosed three-dimensional space.', formula: 'Subject + Verb + IN + Enclosed Space' },
+      under: { label: 'UNDER', sentence: 'The LEX-drone glides <span class="text-cyan-400 underline">under</span> the plasma bridge.', title: 'PREPOSITION OF LOWER POSITION', desc: '"Under" indicates a position vertically below another object.', formula: 'Subject + Verb + UNDER + Upper Object' },
+      through: { label: 'THROUGH', sentence: 'The LEX-drone flies <span class="text-cyan-400 underline">through</span> the laser ring.', title: 'PREPOSITION OF MOVEMENT ACROSS INTERIOR', desc: '"Through" shows movement entering one side and exiting the other.', formula: 'Subject + Motion Verb + THROUGH + Opening' },
+      between: { label: 'BETWEEN', sentence: 'The LEX-drone balances <span class="text-cyan-400 underline">between</span> two power pylons.', title: 'PREPOSITION OF DUAL SEPARATION', desc: '"Between" refers to the space separating two distinct objects.', formula: 'Subject + Verb + BETWEEN + A and B' },
+      across: { label: 'ACROSS', sentence: 'The LEX-drone speeds <span class="text-cyan-400 underline">across</span> the grid sector.', title: 'PREPOSITION OF TRAVERSAL', desc: '"Across" indicates movement from one side of a surface to the opposite side.', formula: 'Subject + Motion Verb + ACROSS + Field' },
+      beside: { label: 'BESIDE', sentence: 'The LEX-drone docks <span class="text-cyan-400 underline">beside</span> the charging tower.', title: 'PREPOSITION OF PROXIMITY', desc: '"Beside" means next to or at the side of (distinct from "besides" = in addition to).', formula: 'Subject + Verb + BESIDE + Reference Noun' },
+      into: { label: 'INTO', sentence: 'The LEX-drone descends <span class="text-cyan-400 underline">into</span> the docking bay.', title: 'PREPOSITION OF INWARD MOTION', desc: '"Into" expresses motion directed toward the inside of a container.', formula: 'Subject + Motion Verb + INTO + Container' }
+    };
+
+    const tenseDefinitions = {
+      'past-simple': { sentence: 'The drone <span class="text-amber-400 underline">completed</span> its scan yesterday.', title: 'PAST SIMPLE TENSE', desc: 'Used for completed actions at a definite time in the past.', formula: 'Subject + V2 (Past Form)' },
+      'past-continuous': { sentence: 'The drone <span class="text-amber-400 underline">was scanning</span> the sector when the alarm rang.', title: 'PAST CONTINUOUS TENSE', desc: 'Used for an ongoing action in progress at a specific past moment.', formula: 'Subject + was/were + V1-ing' },
+      'past-perfect': { sentence: 'The drone <span class="text-amber-400 underline">had mapped</span> the terrain before sunset.', title: 'PAST PERFECT TENSE', desc: 'Used for the earlier of two completed past actions.', formula: 'Subject + had + V3 (Past Participle)' },
+      'present-simple': { sentence: 'The drone <span class="text-amber-400 underline">patrols</span> the campus every morning.', title: 'PRESENT SIMPLE TENSE', desc: 'Used for habitual actions, universal truths, and scheduled events.', formula: 'Subject + V1 (+ s/es for 3rd person singular)' },
+      'present-continuous': { sentence: 'The drone <span class="text-amber-400 underline">is transmitting</span> live telemetry right now.', title: 'PRESENT CONTINUOUS TENSE', desc: 'Used for actions happening at the exact moment of speaking.', formula: 'Subject + is/am/are + V1-ing' },
+      'present-perfect': { sentence: 'The drone <span class="text-amber-400 underline">has analyzed</span> all 50 grammar patterns.', title: 'PRESENT PERFECT TENSE', desc: 'Used for recently completed actions with present relevance.', formula: 'Subject + has/have + V3' },
+      'future-simple': { sentence: 'The drone <span class="text-amber-400 underline">will launch</span> at 10:00 AM tomorrow.', title: 'FUTURE SIMPLE TENSE', desc: 'Used for predictions, promises, and instant future decisions.', formula: 'Subject + will/shall + V1' },
+      'future-continuous': { sentence: 'This time tomorrow, the drone <span class="text-amber-400 underline">will be orbiting</span> the hall.', title: 'FUTURE CONTINUOUS TENSE', desc: 'Used for an action that will be in progress at a future point.', formula: 'Subject + will be + V1-ing' },
+      'future-perfect': { sentence: 'By noon, the drone <span class="text-amber-400 underline">will have finished</span> its mission.', title: 'FUTURE PERFECT TENSE', desc: 'Used for an action guaranteed to finish before a future deadline.', formula: 'Subject + will have + V3' }
+    };
+
+    const grammarHandbookData = [
+      {
+        title: '1. Tenses & Sequence of Verbs',
+        formula: 'Since/For → Has/Have been + V-ing',
+        rules: [
+          { head: 'Present Perfect vs. Simple Past', body: 'Never use definite past time markers (yesterday, in 2022) with Present Perfect. Say "I saw him yesterday", not "I have seen him yesterday".' },
+          { head: 'Past Perfect Sequence', body: 'Earlier action = had + V3; Later action = V2. Example: "The train had left before we reached the station."' },
+          { head: 'Conditional Type 1', body: 'If + Simple Present, Subject + will + V1. Example: "If you study regularly, you will excel."' },
+          { head: 'Universal Truths', body: 'Always stay in Simple Present even in indirect speech: "The teacher said that the Earth revolves around the Sun."' }
+        ],
+        drills: [
+          { q: 'By the time the chief guest arrived, the students _____ the exhibition.', opts: ['had arranged', 'have arranged', 'arrange'], ans: 0 },
+          { q: 'She _____ in this school since 2021.', opts: ['is studying', 'has been studying', 'studied'], ans: 1 }
+        ]
+      },
+      {
+        title: '2. Subject-Verb Concord',
+        formula: 'Singular Subject → Singular Verb (V1+s)',
+        rules: [
+          { head: 'Either...or / Neither...nor', body: 'The verb agrees with the subject nearest to it: "Neither the captain nor the players were tired."' },
+          { head: 'Each, Every, Everyone, Nobody', body: 'Indefinite singular pronouns always take a singular verb: "Each of the participants has a badge."' },
+          { head: 'As well as / Along with / Together with', body: 'Verb agrees with the FIRST subject: "The principal, along with the teachers, is inspecting the booths."' },
+          { head: 'Distance, Time & Money Sums', body: 'Treated as a single unit: "Fifty kilometers is a long distance to cycle."' }
+        ],
+        drills: [
+          { q: 'Neither of the two answers _____ completely accurate.', opts: ['are', 'is', 'were'], ans: 1 },
+          { q: 'The jury _____ divided in their final opinions.', opts: ['was', 'were', 'has'], ans: 1 }
+        ]
+      },
+      {
+        title: '3. Modals & Auxiliaries',
+        formula: 'Modal + Bare Infinitive (V1 without "to")',
+        rules: [
+          { head: 'Must vs. Ought to / Should', body: '"Must" expresses strong obligation/compulsion; "Should/Ought to" expresses moral duty or advice.' },
+          { head: 'May vs. Might', body: '"May" shows formal permission or higher possibility; "Might" expresses remote possibility.' },
+          { head: 'Used to vs. Would', body: '"Used to" describes discontinued past habits or states: "My grandfather used to walk five miles daily."' },
+          { head: 'Could / Would for Polite Requests', body: '"Could you please pass the microphone?" is more polite than "Can you".' }
+        ],
+        drills: [
+          { q: 'Walk carefully lest you _____ slip on the wet floor.', opts: ['should', 'would', 'can'], ans: 0 },
+          { q: 'You _____ not park your bicycle in front of the fire exit.', opts: ['must', 'ought', 'dare to'], ans: 0 }
+        ]
+      },
+      {
+        title: '4. Determiners & Articles',
+        formula: 'Few/Many (Countable) • Little/Much (Uncountable)',
+        rules: [
+          { head: 'Little / A little / The little', body: '"Little" = hardly any (negative); "A little" = some positive quantity; "The little" = all that is available.' },
+          { head: 'Few / A few / The few', body: 'Used with plural countable nouns with the exact same positive/negative distinction.' },
+          { head: 'Some vs. Any', body: '"Some" is used in affirmative sentences & polite offers; "Any" is used in negative & interrogative sentences.' },
+          { head: 'Articles (A, An, The)', body: 'Use "an" before vowel SOUNDS ("an honest man", "an MLA", "a university").' }
+        ],
+        drills: [
+          { q: 'Could you lend me _____ sugar for the tea?', opts: ['a few', 'a little', 'many'], ans: 1 },
+          { q: 'My elder sister is _____ NCC cadet at her college.', opts: ['a', 'an', 'the'], ans: 1 }
+        ]
+      },
+      {
+        title: '5. Reported Speech (Narration)',
+        formula: 'Tense Backshift + Pronoun Shift + Time Word Shift',
+        rules: [
+          { head: 'Tense Backshift', body: 'Present Simple → Past Simple; Present Continuous → Past Continuous; Present Perfect → Past Perfect; Will → Would.' },
+          { head: 'Questions in Indirect Speech', body: 'Remove question mark & auxiliary inversion: He asked, "Where are you going?" → He asked where I was going.' },
+          { head: 'Imperatives (Commands/Requests)', body: 'Use "ordered / requested / advised + object + to + V1".' },
+          { head: 'Time & Place Shifts', body: 'now → then, today → that day, tomorrow → the next day, yesterday → the previous day, here → there.' }
+        ],
+        drills: [
+          { q: 'Rohan said to me, "I will finish my model tomorrow." → Rohan told me that he _____ his model the next day.', opts: ['will finish', 'would finish', 'finished'], ans: 1 },
+          { q: 'The judge asked the student what his project _____.', opts: ['was called', 'is called', 'was it called'], ans: 0 }
+        ]
+      },
+      {
+        title: '6. Active & Passive Voice + Clauses',
+        formula: 'Object + Be-verb + V3 + by + Subject',
+        rules: [
+          { head: 'Passive Tense Preservation', body: 'Simple Present → is/am/are + V3; Continuous → being + V3; Perfect → been + V3; Modals → modal + be + V3.' },
+          { head: 'Noun Clauses', body: 'Act as subject or object of a verb: "What she discovered amazed everyone."' },
+          { head: 'Relative (Adjective) Clauses', body: 'Introduced by who, whom, whose, which, that: "The app that won first prize was built by Class IX."' },
+          { head: 'Adverbial Clauses', body: 'Show time, condition, reason, or contrast (although, because, unless, when).' }
+        ],
+        drills: [
+          { q: 'Passive Voice: "The students are presenting the English project."', opts: ['The English project is being presented by the students.', 'The English project was presented by the students.', 'The English project has been presented.'], ans: 0 },
+          { q: 'Identify the clause: "I know the boy who designed this robot."', opts: ['Relative (Adjective) Clause', 'Noun Clause', 'Adverb Clause of Place'], ans: 0 }
+        ]
+      }
+    ];
+
+    let activeGramTopicIdx = 0;
+    let activeGramDrillIdx = 0;
+
+    function setGrammarSubTab(sub) {
+      playTone('click');
+      const isSim = sub === 'sim';
+      document.getElementById('gramSubSimView').classList.toggle('hidden', !isSim);
+      document.getElementById('gramSubRulesView').classList.toggle('hidden', isSim);
+      document.getElementById('gramSubSimBtn').className = isSim
+        ? 'px-3.5 py-2 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition'
+        : 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+      document.getElementById('gramSubRulesBtn').className = !isSim
+        ? 'px-3.5 py-2 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition'
+        : 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+      if (isSim) resizeSimCanvas();
+    }
+
+    function initGrammarLab() {
+      // Init Preposition buttons
+      const grid = document.getElementById('prepButtonGrid');
+      grid.innerHTML = Object.keys(prepDefinitions).map(key => `
+        <button onclick="selectPrep('${key}')" data-prep="${key}"
+          class="prep-btn py-2 px-3 rounded-xl text-xs font-mono font-bold uppercase border transition ${
+            key === appState.selectedPrep ? 'border-cyan-400 bg-cyan-500/20 text-cyan-300' : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500'
+          }">${prepDefinitions[key].label}</button>
+      `).join('');
+      updateSimReadout();
+
+      // Init Grammar Handbook list
+      const list = document.getElementById('grammarTopicList');
+      list.innerHTML = grammarHandbookData.map((t, idx) => `
+        <button onclick="selectGrammarTopic(${idx})" class="gram-topic-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition ${
+          idx === 0 ? 'bg-cyan-500/20 border-cyan-500/50 text-cyan-200' : 'bg-slate-950/80 border-slate-800 text-slate-300 hover:border-slate-600'
+        }">${t.title}</button>
+      `).join('');
+      selectGrammarTopic(0, false);
+    }
+
+    function selectGrammarTopic(idx, sound = true) {
+      if (sound) playTone('click');
+      activeGramTopicIdx = idx;
+      activeGramDrillIdx = 0;
+      const topic = grammarHandbookData[idx];
+
+      document.querySelectorAll('.gram-topic-btn').forEach((b, i) => {
+        b.className = i === idx
+          ? 'gram-topic-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition bg-cyan-500/20 border-cyan-500/50 text-cyan-200'
+          : 'gram-topic-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-slate-600';
+      });
+
+      document.getElementById('gramTopicTitle').textContent = topic.title;
+      document.getElementById('gramTopicFormulaBadge').textContent = topic.formula;
+      document.getElementById('gramRulesGrid').innerHTML = topic.rules.map(r => `
+        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
+          <div class="font-mono font-bold text-cyan-300">${r.head}</div>
+          <p class="text-slate-300 leading-relaxed">${r.body}</p>
+        </div>
+      `).join('');
+
+      renderGrammarDrill();
+    }
+
+    function renderGrammarDrill() {
+      const topic = grammarHandbookData[activeGramTopicIdx];
+      const drill = topic.drills[activeGramDrillIdx % topic.drills.length];
+      document.getElementById('gramDrillQuestion').textContent = drill.q;
+      document.getElementById('gramDrillFeedback').textContent = 'Select the correct option above.';
+      document.getElementById('gramDrillOptions').innerHTML = drill.opts.map((opt, idx) => `
+        <button onclick="answerGrammarDrill(${idx})" class="gram-drill-opt py-2 px-3 rounded-xl bg-slate-900 hover:bg-emerald-500/20 border border-slate-700 text-xs font-mono text-slate-200 transition">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function answerGrammarDrill(chosenIdx) {
+      const topic = grammarHandbookData[activeGramTopicIdx];
+      const drill = topic.drills[activeGramDrillIdx % topic.drills.length];
+      document.querySelectorAll('.gram-drill-opt').forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === drill.ans) btn.classList.add('border-emerald-400', 'bg-emerald-500/25', 'text-emerald-200');
+        else if (i === chosenIdx) btn.classList.add('border-rose-400', 'bg-rose-500/25', 'text-rose-200');
+      });
+      if (chosenIdx === drill.ans) {
+        playTone('success');
+        addXP(35, 'Grammar');
+        document.getElementById('gramDrillFeedback').innerHTML = '<span class="text-emerald-400 font-bold">✅ Correct! +35 XP added to Grammar Mastery.</span>';
+      } else {
+        playTone('error');
+        document.getElementById('gramDrillFeedback').innerHTML = `<span class="text-rose-400 font-bold">❌ Correct answer: "${drill.opts[drill.ans]}"</span>`;
+      }
+    }
+
+    function nextGrammarDrill() {
+      playTone('click');
+      activeGramDrillIdx++;
+      renderGrammarDrill();
+    }
+
+    function setSimMode(mode) {
+      playTone('click');
+      appState.simMode = mode;
+      appState.simAnimProgress = 0;
+      const isPrep = mode === 'preposition';
+      document.getElementById('simModePrepBtn').className = isPrep ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+      document.getElementById('simModeTenseBtn').className = !isPrep ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+      document.getElementById('prepControls').classList.toggle('hidden', !isPrep);
+      document.getElementById('tenseControls').classList.toggle('hidden', isPrep);
+      updateSimReadout();
+    }
+
+    function selectPrep(key) {
+      playTone('click');
+      appState.selectedPrep = key;
+      appState.simAnimProgress = 0;
+      document.querySelectorAll('.prep-btn').forEach(b => {
+        const active = b.dataset.prep === key;
+        b.className = active
+          ? 'prep-btn py-2 px-3 rounded-xl text-xs font-mono font-bold uppercase border transition border-cyan-400 bg-cyan-500/20 text-cyan-300'
+          : 'prep-btn py-2 px-3 rounded-xl text-xs font-mono font-bold uppercase border transition border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500';
+      });
+      updateSimReadout();
+    }
+
+    function selectTenseTime(time) {
+      playTone('click');
+      appState.tenseTime = time;
+      appState.simAnimProgress = 0;
+      document.querySelectorAll('.tense-time-btn').forEach(b => {
+        b.className = b.dataset.time === time
+          ? 'tense-time-btn py-2 rounded-xl text-xs font-bold border border-amber-500 bg-amber-500/20 text-amber-300'
+          : 'tense-time-btn py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900 text-slate-300';
+      });
+      updateSimReadout();
+    }
+
+    function selectTenseAspect(aspect) {
+      playTone('click');
+      appState.tenseAspect = aspect;
+      appState.simAnimProgress = 0;
+      document.querySelectorAll('.tense-aspect-btn').forEach(b => {
+        b.className = b.dataset.aspect === aspect
+          ? 'tense-aspect-btn py-2 rounded-xl text-xs font-bold border border-amber-500 bg-amber-500/20 text-amber-300'
+          : 'tense-aspect-btn py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900 text-slate-300';
+      });
+      updateSimReadout();
+    }
+
+    function updateSimReadout() {
+      const data = appState.simMode === 'preposition'
+        ? prepDefinitions[appState.selectedPrep]
+        : tenseDefinitions[`${appState.tenseTime}-${appState.tenseAspect}`];
+      document.getElementById('simLiveSentence').innerHTML = data.sentence;
+      document.getElementById('simRuleTitle').textContent = data.title;
+      document.getElementById('simRuleDesc').textContent = data.desc;
+      document.getElementById('simRuleFormula').textContent = data.formula;
+    }
+
+    // HTML5 Canvas 60FPS Physics & Timeline Renderer
+    const simCanvas = document.getElementById('simCanvas');
+    const simCtx = simCanvas.getContext('2d');
+
+    function resizeSimCanvas() {
+      if (!simCanvas || !simCanvas.parentElement) return;
+      const rect = simCanvas.parentElement.getBoundingClientRect();
+      simCanvas.width = rect.width || 600;
+      simCanvas.height = rect.height || 300;
+    }
+
+    function drawDrone(ctx, x, y, color, tick) {
+      const dy = y + Math.sin(tick * 0.08) * 3;
+      const grad = ctx.createRadialGradient(x, dy, 4, x, dy, 32);
+      grad.addColorStop(0, color + '66');
+      grad.addColorStop(1, 'transparent');
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(x, dy, 32, 0, Math.PI * 2); ctx.fill();
+
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x - 22, dy - 8); ctx.lineTo(x + 22, dy - 8); ctx.stroke();
+
+      const bw = 14 + Math.sin(tick * 0.6) * 6;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x - 22 - bw / 2, dy - 11); ctx.lineTo(x - 22 + bw / 2, dy - 11);
+      ctx.moveTo(x + 22 - bw / 2, dy - 11); ctx.lineTo(x + 22 + bw / 2, dy - 11);
+      ctx.stroke();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(x - 15, dy - 7, 30, 15, 7);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#34d399';
+      ctx.beginPath(); ctx.arc(x, dy + 1, 4, 0, Math.PI * 2); ctx.fill();
+    }
+
+    let simTick = 0;
+    function renderSimLoop() {
+      simTick++;
+      appState.simAnimProgress = Math.min(1, appState.simAnimProgress + 0.015);
+      const t = appState.simAnimProgress;
+      const w = simCanvas.width, h = simCanvas.height;
+      simCtx.clearRect(0, 0, w, h);
+
+      simCtx.strokeStyle = 'rgba(30, 41, 59, 0.5)';
+      simCtx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 32) { simCtx.beginPath(); simCtx.moveTo(gx, 0); simCtx.lineTo(gx, h); simCtx.stroke(); }
+      for (let gy = 0; gy < h; gy += 32) { simCtx.beginPath(); simCtx.moveTo(0, gy); simCtx.lineTo(w, gy); simCtx.stroke(); }
+
+      const cx = w / 2, cy = h / 2 + 15;
+      let dx = cx, dy = cy;
+
+      if (appState.simMode === 'preposition') {
+        const p = appState.selectedPrep;
+        if (p === 'on') {
+          simCtx.fillStyle = 'rgba(6,182,212,0.15)'; simCtx.strokeStyle = '#06b6d4'; simCtx.lineWidth = 2;
+          simCtx.fillRect(cx - 45, cy, 90, 52); simCtx.strokeRect(cx - 45, cy, 90, 52);
+          dy = cy - 12;
+        } else if (p === 'in') {
+          simCtx.strokeStyle = '#38bdf8'; simCtx.lineWidth = 2.5;
+          simCtx.strokeRect(cx - 55, cy - 45, 110, 90);
+          simCtx.fillStyle = 'rgba(56,189,248,0.08)'; simCtx.fillRect(cx - 55, cy - 45, 110, 90);
+        } else if (p === 'under') {
+          simCtx.fillStyle = '#1e293b'; simCtx.strokeStyle = '#8b5cf6'; simCtx.lineWidth = 2;
+          simCtx.fillRect(cx - 85, cy - 55, 170, 18); simCtx.strokeRect(cx - 85, cy - 55, 170, 18);
+          dy = cy + 12;
+        } else if (p === 'through') {
+          simCtx.strokeStyle = '#10b981'; simCtx.lineWidth = 4;
+          simCtx.beginPath(); simCtx.ellipse(cx, cy - 10, 24, 52, 0, 0, Math.PI * 2); simCtx.stroke();
+          dx = (cx - 120) + t * 240; dy = cy - 10;
+        } else if (p === 'between') {
+          simCtx.fillStyle = 'rgba(245,158,11,0.2)'; simCtx.strokeStyle = '#f59e0b'; simCtx.lineWidth = 2;
+          simCtx.fillRect(cx - 105, cy - 45, 36, 92); simCtx.strokeRect(cx - 105, cy - 45, 36, 92);
+          simCtx.fillRect(cx + 69, cy - 45, 36, 92); simCtx.strokeRect(cx + 69, cy - 45, 36, 92);
+        } else if (p === 'across') {
+          simCtx.strokeStyle = '#06b6d4'; simCtx.setLineDash([6, 6]);
+          simCtx.beginPath(); simCtx.moveTo(cx - 140, cy + 25); simCtx.lineTo(cx + 140, cy + 25); simCtx.stroke();
+          simCtx.setLineDash([]);
+          dx = (cx - 135) + t * 270; dy = cy - 5;
+        } else if (p === 'beside') {
+          simCtx.fillStyle = 'rgba(16,185,129,0.2)'; simCtx.strokeStyle = '#10b981'; simCtx.lineWidth = 2;
+          simCtx.fillRect(cx - 65, cy - 40, 42, 85); simCtx.strokeRect(cx - 65, cy - 40, 42, 85);
+          dx = cx + 25; dy = cy + 5;
+        } else if (p === 'into') {
+          simCtx.strokeStyle = '#f43f5e'; simCtx.lineWidth = 2.5;
+          simCtx.beginPath(); simCtx.moveTo(cx - 50, cy - 25); simCtx.lineTo(cx - 50, cy + 45);
+          simCtx.lineTo(cx + 50, cy + 45); simCtx.lineTo(cx + 50, cy - 25); simCtx.stroke();
+          dx = (cx - 95) + t * 95; dy = (cy - 65) + t * 78;
+        }
+        drawDrone(simCtx, dx, dy, '#06b6d4', simTick);
+      } else {
+        const pad = 55, lineY = h / 2 + 10;
+        const pastX = pad, presX = w / 2, futX = w - pad;
+        simCtx.strokeStyle = '#334155'; simCtx.lineWidth = 4;
+        simCtx.beginPath(); simCtx.moveTo(pastX, lineY); simCtx.lineTo(futX, lineY); simCtx.stroke();
+
+        [{ x: pastX, l: 'PAST', c: '#8b5cf6' }, { x: presX, l: 'PRESENT', c: '#10b981' }, { x: futX, l: 'FUTURE', c: '#f59e0b' }].forEach(n => {
+          simCtx.fillStyle = '#0f172a'; simCtx.strokeStyle = n.c; simCtx.lineWidth = 3;
+          simCtx.beginPath(); simCtx.arc(n.x, lineY, 9, 0, Math.PI * 2); simCtx.fill(); simCtx.stroke();
+          simCtx.fillStyle = '#94a3b8'; simCtx.font = 'bold 11px monospace'; simCtx.textAlign = 'center';
+          simCtx.fillText(n.l, n.x, lineY + 28);
+        });
+
+        let baseX = presX;
+        if (appState.tenseTime === 'past') baseX = pastX + 25;
+        if (appState.tenseTime === 'future') baseX = futX - 25;
+
+        if (appState.tenseAspect === 'simple') dx = baseX;
+        else if (appState.tenseAspect === 'continuous') dx = baseX - 25 + Math.sin(simTick * 0.06) * 28;
+        else {
+          const startArc = baseX - 75;
+          simCtx.strokeStyle = '#10b981'; simCtx.setLineDash([4, 4]);
+          simCtx.beginPath(); simCtx.arc((startArc + baseX) / 2, lineY, 37, Math.PI, 0); simCtx.stroke();
+          simCtx.setLineDash([]);
+          dx = startArc + t * 75;
+        }
+        dy = lineY - 36;
+        drawDrone(simCtx, dx, dy, '#f59e0b', simTick);
+      }
+
+      document.getElementById('simCoordReadout').textContent = `VECTOR: [X: ${Math.round(dx)}, Y: ${Math.round(dy)}]`;
+      requestAnimationFrame(renderSimLoop);
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. MODULE 2: ERROR CORRECTION & EDITING ARENA
+    // -----------------------------------------------------------------------
+    const arcadeQuestions = [
+      { topic: 'Subject-Verb Concord', words: ['Neither', 'the', 'captain', 'nor', 'the', 'crew', 'members', 'was', 'aware', 'of', 'the', 'glitch.'], errorIndex: 7, options: ['were', 'is', 'has been'], correct: 'were', exp: 'With "Neither...nor", the verb agrees with the nearer plural subject ("crew members") → "were".' },
+      { topic: 'Subject-Verb Concord', words: ['Each', 'of', 'the', 'five', 'drones', 'have', 'a', 'unique', 'sensor', 'core.'], errorIndex: 5, options: ['has', 'are having', 'were'], correct: 'has', exp: '"Each" is singular and takes a singular verb ("has").' },
+      { topic: 'Tenses', words: ['By', 'the', 'time', 'rescue', 'arrived,', 'the', 'astronauts', 'already', 'repaired', 'the', 'hull.'], errorIndex: 8, options: ['had repaired', 'have repaired', 'repair'], correct: 'had repaired', exp: 'Earlier of two past actions takes Past Perfect ("had repaired").' },
+      { topic: 'Modals', words: ['You', 'must', 'not', 'to', 'touch', 'the', 'high-voltage', 'capacitor', 'during', 'testing.'], errorIndex: 3, options: ['touch (omit "to")', 'touching', 'touched'], correct: 'touch (omit "to")', exp: 'Modal verbs take the bare infinitive without "to".' },
+      { topic: 'Determiners', words: ['There', 'is', 'only', 'a', 'few', 'water', 'left', 'in', 'the', 'emergency', 'tank.'], errorIndex: 4, options: ['little', 'many', 'several'], correct: 'little', exp: '"Water" is uncountable, requiring "a little" instead of "a few".' },
+      { topic: 'Reported Speech', words: ['Riya', 'asked', 'her', 'brother', 'where', 'was', 'he', 'going', 'so', 'late.'], errorIndex: 5, options: ['he was', 'is he', 'were he'], correct: 'he was', exp: 'Reported questions use assertive word order (Subject + Verb: "where he was going").' }
+    ];
+
+    const editingPassages = [
+      [
+        { line: '(a)', text: 'Artificial intelligence are transforming how students learn.', error: 'are', opts: ['is', 'were', 'have'], ans: 'is' },
+        { line: '(b)', text: 'Interactive simulations helps learners visualize complex rules.', error: 'helps', opts: ['help', 'helping', 'helped'], ans: 'help' },
+        { line: '(c)', text: 'Every student in the class have access to digital tools.', error: 'have', opts: ['has', 'are having', 'were'], ans: 'has' },
+        { line: '(d)', text: 'Technology should used wisely to nurture creativity.', error: 'used', opts: ['be used', 'using', 'uses'], ans: 'be used' }
+      ],
+      [
+        { line: '(a)', text: 'Mangrove forests plays a vital role in protecting coastlines.', error: 'plays', opts: ['play', 'playing', 'played'], ans: 'play' },
+        { line: '(b)', text: 'Their dense roots absorbs the force of tidal waves.', error: 'absorbs', opts: ['absorb', 'absorbing', 'absorbed'], ans: 'absorb' },
+        { line: '(c)', text: 'Many coastal communities depends on them for livelihood.', error: 'depends', opts: ['depend', 'depending', 'depended'], ans: 'depend' },
+        { line: '(d)', text: 'We must conserving these ecosystems for future generations.', error: 'conserving', opts: ['conserve', 'conserved', 'conserves'], ans: 'conserve' }
+      ]
+    ];
+
+    function setErrorMode(mode) {
+      playTone('click');
+      const isToken = mode === 'token';
+      document.getElementById('errorTokenArena').classList.toggle('hidden', !isToken);
+      document.getElementById('errorPassageArena').classList.toggle('hidden', isToken);
+      document.getElementById('errModeTokenBtn').className = isToken ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition' : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 transition';
+      document.getElementById('errModePassageBtn').className = !isToken ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition' : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 transition';
+      if (!isToken) loadEditingPassage();
+    }
+
+    function nextArcadeQuestion() {
+      const q = arcadeQuestions[Math.floor(Math.random() * arcadeQuestions.length)];
+      appState.arcade.currentQ = q;
+      appState.arcade.selectedIdx = null;
+      appState.arcade.answered = false;
+      document.getElementById('arcadeCurrentTopic').textContent = q.topic;
+      document.getElementById('arcadeOptionsPanel').classList.add('hidden');
+      document.getElementById('arcadeFeedbackBox').classList.add('hidden');
+      renderArcadeTokens();
+    }
+
+    function renderArcadeTokens() {
+      const q = appState.arcade.currentQ;
+      document.getElementById('arcadeSentenceTokens').innerHTML = q.words.map((w, idx) => `
+        <button onclick="clickArcadeWord(${idx})" class="px-3.5 py-2 rounded-xl font-mono text-sm font-semibold border transition ${
+          appState.arcade.selectedIdx === idx ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-slate-900 border-slate-700 text-slate-100 hover:border-cyan-400'
+        }">${w}</button>
+      `).join('');
+    }
+
+    function clickArcadeWord(idx) {
+      if (appState.arcade.answered) return;
+      playTone('click');
+      const q = appState.arcade.currentQ;
+      appState.arcade.selectedIdx = idx;
+      renderArcadeTokens();
+
+      if (idx !== q.errorIndex) {
+        playTone('error');
+        const arena = document.getElementById('errorTokenArena');
+        arena.classList.remove('animate-shake'); void arena.offsetWidth; arena.classList.add('animate-shake');
+        appState.arcade.combo = 1;
+        updateArcadeHud();
+        showToast('Valid Word', `"${q.words[idx]}" is already correct. Find the error!`, '⚠️');
+        return;
+      }
+
+      document.getElementById('arcadeOptionsPanel').classList.remove('hidden');
+      document.getElementById('arcadeOptionsGrid').innerHTML = q.options.map(opt => `
+        <button onclick="submitArcadeFix('${opt.replace(/'/g, "\\'")}')" class="py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-cyan-500/20 border border-cyan-500/40 text-cyan-200 font-mono text-xs font-bold transition">${opt}</button>
+      `).join('');
+    }
+
+    function submitArcadeFix(opt) {
+      if (appState.arcade.answered) return;
+      appState.arcade.answered = true;
+      appState.arcade.attempts++;
+      const q = appState.arcade.currentQ;
+      const box = document.getElementById('arcadeFeedbackBox');
+      const title = document.getElementById('arcadeFeedbackTitle');
+      box.classList.remove('hidden', 'border-emerald-500/50', 'bg-emerald-950/30', 'border-rose-500/50', 'bg-rose-950/30');
+
+      if (opt === q.correct) {
+        playTone('success');
+        appState.arcade.correct++;
+        const pts = 100 * appState.arcade.combo;
+        appState.arcade.score += pts;
+        appState.arcade.combo++;
+        addXP(40, 'ErrorFix');
+        box.classList.add('border-emerald-500/50', 'bg-emerald-950/30');
+        title.textContent = `✅ VERIFIED (+${pts} PTS // +40 XP)`;
+        title.className = 'text-xs font-mono font-bold uppercase text-emerald-400';
+      } else {
+        playTone('error');
+        appState.arcade.combo = 1;
+        box.classList.add('border-rose-500/50', 'bg-rose-950/30');
+        title.textContent = `❌ INCORRECT — ANSWER: "${q.correct}"`;
+        title.className = 'text-xs font-mono font-bold uppercase text-rose-400';
+      }
+      document.getElementById('arcadeFeedbackExplanation').textContent = q.exp;
+      updateArcadeHud();
+    }
+
+    function updateArcadeHud() {
+      document.getElementById('arcadeScore').textContent = appState.arcade.score;
+      document.getElementById('arcadeCombo').textContent = `${appState.arcade.combo}x 🔥`;
+      const acc = appState.arcade.attempts ? Math.round((appState.arcade.correct / appState.arcade.attempts) * 100) : 100;
+      document.getElementById('arcadeAccuracy').textContent = `${acc}%`;
+    }
+
+    function loadEditingPassage() {
+      const idx = parseInt(document.getElementById('passageSelect').value, 10);
+      const rows = editingPassages[idx];
+      document.getElementById('editingPassageBody').innerHTML = rows.map((r, rIdx) => `
+        <tr>
+          <td class="py-2.5 px-3 font-mono text-slate-400">${r.line}</td>
+          <td class="py-2.5 px-3 text-slate-200">${r.text}</td>
+          <td class="py-2.5 px-3 font-mono font-bold text-rose-400 line-through">${r.error}</td>
+          <td class="py-2.5 px-3">
+            <select id="passageAns_${rIdx}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-emerald-300">
+              <option value="">-- Choose --</option>
+              ${r.opts.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function checkEditingPassage() {
+      const idx = parseInt(document.getElementById('passageSelect').value, 10);
+      const rows = editingPassages[idx];
+      let score = 0;
+      rows.forEach((r, rIdx) => {
+        const sel = document.getElementById(`passageAns_${rIdx}`);
+        if (sel.value === r.ans) {
+          score++;
+          sel.classList.add('border-emerald-400');
+        } else {
+          sel.classList.add('border-rose-400');
+        }
+      });
+      document.getElementById('passageScoreReadout').textContent = `Score: ${score} / 4 Correct!`;
+      if (score === 4) {
+        playTone('success');
+        addXP(60, 'ErrorFix');
+        showToast('Perfect Editing Score!', 'All 4 lines corrected (+60 XP).', '🎯');
+      } else {
+        playTone('click');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. MODULE 3: LITERATURE COMPANION (ALL-IN-ONE)
+    // -----------------------------------------------------------------------
+    const literatureChapters = [
+      {
+        title: 'The Fun They Had', author: 'Isaac Asimov', book: 'BEEHIVE // PROSE',
+        moral: 'Human Warmth Over Mechanized Learning',
+        summary: 'Set in the year 2157, eleven-year-old Margie and thirteen-year-old Tommy discover an authentic paper book in the attic. Contrasting their isolated, slot-based mechanical teachers with joyful 20th-century neighborhood schools, Margie longs for the laughter and camaraderie of human classrooms.',
+        chars: 'Margie (imaginative, curious), Tommy (confident, older), Mrs. Jones, County Inspector (kind technician).',
+        themes: 'Future of education, alienation in technology, nostalgia for collaborative human learning.',
+        quiz: { q: 'Why did the County Inspector slow down Margie’s mechanical teacher?', opts: ['The geography sector was geared too quick for her age', 'The screen was cracked', 'She finished the syllabus early'], ans: 0 }
+      },
+      {
+        title: 'The Sound of Music (Evelyn & Bismillah Khan)', author: 'Deborah Cowley', book: 'BEEHIVE // BIOGRAPHY',
+        moral: 'Determination Conquers Physical & Cultural Barriers',
+        summary: 'Part I traces Evelyn Glennie, who lost her hearing by age eleven yet became a world-renowned solo percussionist by sensing vibrations through her body. Part II celebrates Ustad Bismillah Khan, who elevated the Shehnai onto classical stages while remaining deeply devoted to Varanasi and India’s composite heritage.',
+        chars: 'Evelyn Glennie, Ron Forbes (percussion mentor), Ustad Bismillah Khan (Bharat Ratna maestro).',
+        themes: 'Resilience, dedication to art, cultural harmony and simplicity.',
+        quiz: { q: 'Who spotted Evelyn Glennie’s musical potential and tuned two large drums to different notes?', opts: ['Ron Forbes', 'Bismillah Khan', 'Ann Richlin'], ans: 0 }
+      },
+      {
+        title: 'A Truly Beautiful Mind', author: 'Biographical Extract', book: 'BEEHIVE // PROSE',
+        moral: 'True Genius Pairs Intellect with Humanitarian Peace',
+        summary: 'Traces Albert Einstein’s journey from a quiet child nicknamed "Brother Boring" to publishing the Special Theory of Relativity in 1905. Beyond scientific brilliance, Einstein campaigned tirelessly against nuclear weapons and for world peace and democracy.',
+        chars: 'Albert Einstein, Mileva Maric (fellow physicist), President Franklin D. Roosevelt.',
+        themes: 'Scientific curiosity, non-conformity, global peace and moral responsibility.',
+        quiz: { q: 'Which famous formula did Einstein derive from his 1905 Special Theory of Relativity?', opts: ['E = mc²', 'F = ma', 'V = IR'], ans: 0 }
+      },
+      {
+        title: 'My Childhood', author: 'Dr. A.P.J. Abdul Kalam', book: 'BEEHIVE // AUTOBIOGRAPHY',
+        moral: 'Secular Harmony & Integrity Shape Great Leaders',
+        summary: 'An excerpt from "Wings of Fire" recounting Kalam’s upbringing in Rameswaram. Raised by honest, generous parents Jainulabdeen and Ashiamma, young Kalam learned religious tolerance from his close friends and visionary science teacher Sivasubramania Iyer.',
+        chars: 'A.P.J. Abdul Kalam, Jainulabdeen (father), Ashiamma (mother), Sivasubramania Iyer (science teacher).',
+        themes: 'Communal harmony, simplicity, overcoming social barriers through education.',
+        quiz: { q: 'What did Sivasubramania Iyer tell Kalam when he invited him for a meal a second time?', opts: ['"Once you decide to change the system, such problems have to be confronted."', '"Never leave Rameswaram."', '"Focus only on mathematics."'], ans: 0 }
+      },
+      {
+        title: 'The Lost Child', author: 'Mulk Raj Anand', book: 'MOMENTS // PROSE',
+        moral: 'Parental Love Outweighs Every Material Desire',
+        summary: 'At a vibrant spring festival, a little boy is fascinated by toys, sweets, balloons, and a snake charmer—yet keeps moving without waiting for an answer. The moment he realizes he is separated from his parents, all those tempting luxuries lose value; he only cries, "I want my mother, I want my father!"',
+        chars: 'The Little Boy, His Parents, The Kind Stranger.',
+        themes: 'Unconditional bond between child and parents, psychological realism.',
+        quiz: { q: 'How does the child react when the kind stranger offers him the very sweets and toys he wanted earlier?', opts: ['He turns his face away and sobs for his parents', 'He happily accepts the jalebis', 'He asks for a balloon instead'], ans: 0 }
+      },
+      {
+        title: 'The Happy Prince', author: 'Oscar Wilde', book: 'MOMENTS // ALLEGORY',
+        moral: 'True Beauty Lies in Compassion & Self-Sacrifice',
+        summary: 'High above a city of poverty, the gilded statue of the Happy Prince weeps at the misery of the poor. With the help of a selfless Swallow who delays his migration to Egypt, the Prince gives away his ruby, sapphires, and gold leaf until both perish—and are welcomed into God’s Paradise as the two most precious things in the city.',
+        chars: 'The Happy Prince (statue), The Little Swallow, The Seamstress, The Playwright.',
+        themes: 'Social inequality, selfless charity, spiritual reward over outward wealth.',
+        quiz: { q: 'What two things did the Angel bring to God as the most precious in the city?', opts: ['The leaden heart of the Prince and the dead Swallow', 'The gold leaf and ruby', 'The Mayor’s statue and emerald'], ans: 0 }
+      },
+      {
+        title: 'How I Taught My Grandmother to Read', author: 'Sudha Murty', book: 'LITERATURE READER',
+        moral: 'Lifelong Learning & Determination Conquer Any Age',
+        summary: 'Twelve-year-old Sudha used to read Triveni’s Kannada serial "Kashi Yatre" aloud to her illiterate 62-year-old grandmother Krishtakka. When Sudha was away at a wedding, Krishtakka felt helpless and resolved to learn the alphabet before Saraswati Puja—succeeding through sheer willpower.',
+        chars: 'Krishtakka (determined grandmother), Sudha (patient granddaughter), Triveni (novelist).',
+        themes: 'Adult literacy, independence, respect for teachers regardless of age.',
+        quiz: { q: 'What surprising gesture did Krishtakka perform on Saraswati Puja day?', opts: ['She touched young Sudha’s feet as her guru', 'She wrote a novel', 'She traveled to Kashi alone'], ans: 0 }
+      }
+    ];
+
+    let activeLitIdx = 0;
+    function initLiteratureCompanion() {
+      document.getElementById('litChapterList').innerHTML = literatureChapters.map((c, idx) => `
+        <button onclick="selectLitChapter(${idx})" class="lit-chap-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition ${
+          idx === 0 ? 'bg-violet-500/20 border-violet-400 text-violet-200' : 'bg-slate-950/80 border-slate-800 text-slate-300 hover:border-slate-600'
+        }">${c.title}</button>
+      `).join('');
+      selectLitChapter(0, false);
+    }
+
+    function selectLitChapter(idx, sound = true) {
+      if (sound) playTone('click');
+      activeLitIdx = idx;
+      const c = literatureChapters[idx];
+      document.querySelectorAll('.lit-chap-btn').forEach((b, i) => {
+        b.className = i === idx
+          ? 'lit-chap-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition bg-violet-500/20 border-violet-400 text-violet-200'
+          : 'lit-chap-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-slate-600';
+      });
+      document.getElementById('litBookBadge').textContent = c.book;
+      document.getElementById('litChapterTitle').textContent = c.title;
+      document.getElementById('litChapterAuthor').textContent = `By ${c.author}`;
+      document.getElementById('litMoralTag').textContent = c.moral;
+      document.getElementById('litSummaryText').textContent = c.summary;
+      document.getElementById('litCharText').textContent = c.chars;
+      document.getElementById('litThemeText').textContent = c.themes;
+      document.getElementById('litQuizQ').textContent = c.quiz.q;
+      document.getElementById('litQuizOpts').innerHTML = c.quiz.opts.map((opt, oIdx) => `
+        <button onclick="answerLitQuiz(${oIdx})" class="lit-q-btn text-left px-3 py-2 rounded-xl bg-slate-950 hover:bg-violet-500/20 border border-slate-700 text-xs text-slate-200 transition">
+          ${String.fromCharCode(65 + oIdx)}. ${opt}
+        </button>
+      `).join('');
+    }
+
+    function answerLitQuiz(chosen) {
+      const c = literatureChapters[activeLitIdx];
+      document.querySelectorAll('.lit-q-btn').forEach((b, i) => {
+        b.disabled = true;
+        if (i === c.quiz.ans) b.classList.add('border-emerald-400', 'bg-emerald-500/25', 'text-emerald-200');
+        else if (i === chosen) b.classList.add('border-rose-400', 'bg-rose-500/25', 'text-rose-200');
+      });
+      if (chosen === c.quiz.ans) {
+        playTone('success');
+        addXP(50, 'Literature');
+        showToast('Chapter Mastered!', '+50 XP added to Literature Companion.', '📚');
+      } else {
+        playTone('error');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. MODULE 4: POETIC DEVICES STUDIO (ALL-IN-ONE)
+    // -----------------------------------------------------------------------
+    const poetryCatalog = [
+      {
+        title: 'The Road Not Taken', poet: 'Robert Frost', rhyme: 'ABAAB',
+        stanzaHtml: `“Two <button onclick="showPoemDevice(0)" class="px-1.5 py-0.5 rounded bg-pink-500/25 border border-pink-400/50 text-pink-200 font-sans text-xs font-bold">roads diverged in a yellow wood</button>,<br>And sorry I could not travel both...<br>Because it was <button onclick="showPoemDevice(1)" class="px-1.5 py-0.5 rounded bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 font-sans text-xs font-bold">grassy and wanted wear</button>;”`,
+        devices: [
+          '<strong>Extended Metaphor & Symbolism:</strong> "Two roads" symbolize major life choices; "yellow wood" symbolizes the autumn/maturity of life.',
+          '<strong>Personification & Alliteration:</strong> The road "wanted wear" (human desire given to a path) + repetition of /w/ in "wanted wear".'
+        ],
+        quiz: { prompt: 'Identify the device in: "Because it was grassy and wanted wear"', opts: ['Personification', 'Simile', 'Oxymoron', 'Onomatopoeia'], ans: 0 }
+      },
+      {
+        title: 'Wind', poet: 'Subramania Bharati', rhyme: 'Free Verse (No fixed rhyme)',
+        stanzaHtml: `“<button onclick="showPoemDevice(0)" class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 font-sans text-xs font-bold">Don’t break the shutters... Don’t scatter the papers... Don’t throw down</button><br>The wind god <button onclick="showPoemDevice(1)" class="px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400/50 text-amber-200 font-sans text-xs font-bold">winnows and crushes them all</button>.”`,
+        devices: [
+          '<strong>Anaphora:</strong> Repetition of "Don’t" at the start of three consecutive lines for urgent pleading emphasis.',
+          '<strong>Metaphor & Personification:</strong> Wind is addressed as a powerful deity separating weaklings from the strong like chaff from grain.'
+        ],
+        quiz: { prompt: 'Repeating "Don’t" at the beginning of consecutive lines is called:', opts: ['Anaphora', 'Simile', 'Transferred Epithet', 'Irony'], ans: 0 }
+      },
+      {
+        title: 'Rain on the Roof', poet: 'Coates Kinney', rhyme: 'ABCBDEFE',
+        stanzaHtml: `“When the <button onclick="showPoemDevice(0)" class="px-1.5 py-0.5 rounded bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 font-sans text-xs font-bold">humid shadows hover</button> over all the <button onclick="showPoemDevice(1)" class="px-1.5 py-0.5 rounded bg-pink-500/25 border border-pink-400/50 text-pink-200 font-sans text-xs font-bold">starry spheres</button>,<br>And listen to the <button onclick="showPoemDevice(2)" class="px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400/50 text-amber-200 font-sans text-xs font-bold">patter of the soft rain</button> overhead!”`,
+        devices: [
+          '<strong>Alliteration & Metaphor:</strong> "Humid shadows hover" (/h/ sound) refers metaphorically to dark rain-bearing clouds.',
+          '<strong>Alliteration:</strong> Repetition of initial /s/ consonant sound in "starry spheres".',
+          '<strong>Onomatopoeia:</strong> "Patter" imitates the gentle acoustic sound of raindrops hitting roof shingles.'
+        ],
+        quiz: { prompt: 'Which poetic device is illustrated by the sound word "patter"?', opts: ['Onomatopoeia', 'Hyperbole', 'Allusion', 'Antithesis'], ans: 0 }
+      },
+      {
+        title: 'No Men Are Foreign', poet: 'James Kirkup', rhyme: 'Free Verse',
+        stanzaHtml: `“<button onclick="showPoemDevice(0)" class="px-1.5 py-0.5 rounded bg-violet-500/25 border border-violet-400/50 text-violet-200 font-sans text-xs font-bold">Remember, no men are strange, no countries foreign</button><br>Beneath all uniforms, <button onclick="showPoemDevice(1)" class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 font-sans text-xs font-bold">a single body breathes</button> like ours;”`,
+        devices: [
+          '<strong>Refrain & Inversion:</strong> The opening and closing lines frame the poem with a universal message of human brotherhood.',
+          '<strong>Metaphor & Alliteration:</strong> "Uniforms" represent military divisions across nations, while "body breathes" uses /b/ alliteration to show shared humanity.'
+        ],
+        quiz: { prompt: 'What do "uniforms" symbolize in "Beneath all uniforms, a single body breathes"?', opts: ['Different armies & nationalities', 'School dress codes', 'Winter coats'], ans: 0 }
+      },
+      {
+        title: 'On Killing a Tree', poet: 'Gieve Patel', rhyme: 'Free Verse',
+        stanzaHtml: `“It has grown slowly <button onclick="showPoemDevice(0)" class="px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400/50 text-amber-200 font-sans text-xs font-bold">consuming the earth</button>...<br>And out of its <button onclick="showPoemDevice(1)" class="px-1.5 py-0.5 rounded bg-pink-500/25 border border-pink-400/50 text-pink-200 font-sans text-xs font-bold">leprous hide</button> sprouting leaves. The <button onclick="showPoemDevice(2)" class="px-1.5 py-0.5 rounded bg-rose-500/25 border border-rose-400/50 text-rose-200 font-sans text-xs font-bold">bleeding bark</button> will heal.”`,
+        devices: [
+          '<strong>Personification:</strong> The tree is portrayed as a living organism feeding on earth, sunlight, air, and water.',
+          '<strong>Metaphor:</strong> "Leprous hide" compares the discolored, rough bark of the tree to skin.',
+          '<strong>Alliteration & Personification:</strong> "Bleeding bark" (/b/ sound) equates sap oozing from a cut trunk to human blood.'
+        ],
+        quiz: { prompt: 'Identify the device in "bleeding bark":', opts: ['Alliteration & Personification', 'Simile', 'Oxymoron', 'Pun'], ans: 0 }
+      }
+    ];
+
+    let activePoemIdx = 0;
+    function initPoeticStudio() {
+      document.getElementById('poemSelectorList').innerHTML = poetryCatalog.map((p, idx) => `
+        <button onclick="selectPoem(${idx})" class="poem-sel-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition ${
+          idx === 0 ? 'bg-pink-500/20 border-pink-400 text-pink-200' : 'bg-slate-950/80 border-slate-800 text-slate-300 hover:border-slate-600'
+        }">${p.title}</button>
+      `).join('');
+      selectPoem(0, false);
+    }
+
+    function selectPoem(idx, sound = true) {
+      if (sound) playTone('click');
+      activePoemIdx = idx;
+      const p = poetryCatalog[idx];
+      document.querySelectorAll('.poem-sel-btn').forEach((b, i) => {
+        b.className = i === idx
+          ? 'poem-sel-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition bg-pink-500/20 border-pink-400 text-pink-200'
+          : 'poem-sel-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-slate-600';
+      });
+      document.getElementById('poemTitleDisplay').textContent = p.title;
+      document.getElementById('poemPoetDisplay').textContent = `By ${p.poet}`;
+      document.getElementById('poemRhymeDisplay').textContent = p.rhyme;
+      document.getElementById('poemStanzaBox').innerHTML = p.stanzaHtml;
+      document.getElementById('poemDeviceInspector').innerHTML = 'Click any highlighted phrase in the stanza above to inspect its poetic device!';
+      document.getElementById('poemQuizPrompt').textContent = p.quiz.prompt;
+      document.getElementById('poemQuizBtns').innerHTML = p.quiz.opts.map((opt, oIdx) => `
+        <button onclick="answerPoemQuiz(${oIdx})" class="poem-q-btn py-2 px-2.5 rounded-xl bg-slate-950 hover:bg-pink-500/20 border border-slate-700 text-xs font-mono text-slate-200 transition">${opt}</button>
+      `).join('');
+    }
+
+    function showPoemDevice(dIdx) {
+      playTone('click');
+      document.getElementById('poemDeviceInspector').innerHTML = poetryCatalog[activePoemIdx].devices[dIdx];
+    }
+
+    function answerPoemQuiz(chosen) {
+      const p = poetryCatalog[activePoemIdx];
+      document.querySelectorAll('.poem-q-btn').forEach((b, i) => {
+        b.disabled = true;
+        if (i === p.quiz.ans) b.classList.add('border-emerald-400', 'bg-emerald-500/25', 'text-emerald-200');
+        else if (i === chosen) b.classList.add('border-rose-400', 'bg-rose-500/25', 'text-rose-200');
+      });
+      if (chosen === p.quiz.ans) {
+        playTone('success');
+        addXP(45, 'Poetry');
+        showToast('Poetic Insight!', '+45 XP added to Poetry Mastery.', '🎭');
+      } else {
+        playTone('error');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. MODULE 5: WRITING SKILLS ARCHITECT (ALL-IN-ONE)
+    // -----------------------------------------------------------------------
+    const writingFormats = {
+      descriptive: {
+        label: 'Descriptive Paragraph', target: 110,
+        blocks: ['1. Catchy Title', '2. Topic Sentence', '3. Sensory Details (Sight/Sound)', '4. Concluding Impression'],
+        tip: 'CBSE Class IX Format: Focus on vivid adjectives and cohesive spatial/chronological flow in 100–120 words.',
+        template: `THE SCHOOL SCIENCE & ENGLISH EXPO
+
+The main auditorium buzzed with electric curiosity as rows of glowing prototypes and literary models welcomed visitors. At the center booth, LEXICON-9 stood out with its sleek midnight-blue interface, simulating live preposition physics while students competed in rapid error-correction rounds. Charts, crisp posters, and enthusiastic demonstrations filled the hall with vibrant energy. Overall, the exhibition transformed textbook lessons into a memorable, hands-on celebration of young innovation.`,
+        dos: ['Include a centered title at the top.', 'Use sensory imagery and varied sentence starters.', 'Stay strictly within 100–120 words.'],
+        donts: ['Do not turn it into a first-person diary entry.', 'Avoid repetitive simple sentences ("It was good. It was big.").']
+      },
+      diary: {
+        label: 'Diary Entry', target: 110,
+        blocks: ['1. Date & Day', '2. Time', '3. Salutation (Dear Diary)', '4. Personal Feelings & Reflection', '5. First Name'],
+        tip: 'CBSE Class IX Format: Write in first person ("I/We") with authentic emotional reflection.',
+        template: `9 December 2026, Wednesday
+9:30 PM
+
+Dear Diary,
+
+Today was one of the most exhilarating days of my Class IX journey! After weeks of coding and revising grammar rules, I finally demonstrated my LEXICON-9 English Command Center at our school expo. Watching juniors and judges test the live drone simulator and beat the Syntax Defender arcade gave me immense confidence. Even the principal praised how smoothly all seven English modules worked together. Tonight, I feel proud and inspired to keep building tools that make learning joyful.
+
+Aarav`,
+        dos: ['Mention Date, Day, and Time on the left.', 'Express genuine emotions and personal reflections.', 'Sign off with only your first name.'],
+        donts: ['Never write a formal "Subject:" line or full address.', 'Do not exceed 120 words.']
+      },
+      story: {
+        label: 'Short Story', target: 160,
+        blocks: ['1. Apt Title', '2. Setting & Hook', '3. Rising Conflict', '4. Climax', '5. Resolution'],
+        tip: 'CBSE Class IX Format: Maintain consistent past tense, include brief dialogue, and conclude with a clear resolution.',
+        template: `THE LAST SIGNAL AT LIGHTHOUSE POINT
+
+Rain lashed against the observatory glass as Kabir tuned the shortwave receiver. At 11:55 PM, a faint Morse pattern flickered across the screen—three short pulses, three long, three short. SOS.
+
+Grabbing his waterproof torch, Kabir cycled down the slick coastal road toward the abandoned lighthouse. Inside, he found an elderly botanist trapped beneath a fallen solar frame after the gale. "Hold steady, sir!" Kabir called out, wedging an iron rod beneath the beam to lift it clear.
+
+As the distant rescue siren approached, Kabir realized that courage and presence of mind turn ordinary students into real-life heroes.`,
+        dos: ['Give an engaging, thematic title.', 'Maintain consistent Past Tense throughout.', 'Show emotion through actions and short dialogue.'],
+        donts: ['Never end abruptly with "It was just a dream."', 'Avoid jumping randomly between past and present tense.']
+      },
+      notice: {
+        label: 'Notice Writing', target: 50,
+        blocks: ['1. Issuing School/Org', '2. NOTICE', '3. Date', '4. Heading', '5. 5Ws Body', '6. Name & Designation'],
+        tip: 'CBSE Rule: Enclose inside a neat box and keep strictly around 50 words in third person.',
+        template: `ST. XAVIER’S HIGH SCHOOL, CHENNAI
+NOTICE
+
+9 December 2026
+
+INTER-HOUSE ENGLISH EXPO & QUIZ 2026
+
+All students of Classes VIII to X are informed that the Literary Club is organizing the LEXICON-9 Expo on 18 December 2026 at 9:30 AM in the Auditorium. Interested students may register their names with the undersigned by 13 December 2026.
+
+Diya Nair
+(Literary Secretary)`,
+        dos: ['Use third person ("All students are informed...").', 'Include Event, Date, Time, Venue, and Deadline.', 'Keep word count close to 50 words.'],
+        donts: ['Never use "I" or "We".', 'Never omit the designation under the signature.']
+      },
+      letter: {
+        label: 'Letter to Editor', target: 120,
+        blocks: ['1. Sender Address', '2. Date', '3. The Editor', '4. Subject', '5. Salutation', '6. 3-Para Body', '7. Yours faithfully'],
+        tip: 'CBSE Rule: Request the Editor to publish your views to create public awareness—never ask them to fix civic issues directly.',
+        template: `24, Lake View Road
+Chennai - 600028
+
+9 December 2026
+
+The Editor
+The Hindu
+Anna Salai, Chennai
+
+Subject: Promoting Experiential Language Learning in Schools
+
+Sir/Madam,
+
+Through the columns of your esteemed daily, I wish to highlight the importance of interactive, technology-aided English learning for middle and high school students.
+
+Traditional rote memorization often makes grammar and poetry feel mechanical. Integrating visual simulators, speaking labs, and peer quizzes builds lasting fluency and confidence. Education boards and schools should encourage student-led language expos to make communication engaging.
+
+I hope these views find space in your widely read newspaper.
+
+Yours faithfully,
+Rohan Verma`,
+        dos: ['Begin with "Through the columns of your esteemed newspaper..."', 'Keep the Subject line crisp (5–8 words).', 'Sign off with "Yours faithfully".'],
+        donts: ['Never write "Yours obediently".', 'Do not ask the newspaper editor to personally solve the issue.']
+      },
+      analytical: {
+        label: 'Analytical Paragraph', target: 110,
+        blocks: ['1. Topic Introduction', '2. Highest vs. Lowest Comparison', '3. Data Citations', '4. Concluding Trend'],
+        tip: 'CBSE Rule: Interpret only the given chart/survey data objectively using comparative connectors.',
+        template: `The given survey illustrates preferred English revision methods among 400 Class IX learners during 2026.
+
+Interactive visual simulators rank highest at 44%, followed by timed error-correction games at 29%. Group speaking drills account for 17%, whereas passive textbook re-reading represents only 10% of student preference. Clearly, active visual and gamified tools outperform rote revision by more than fourfold.
+
+Overall, the data underscores a decisive shift toward interactive learning platforms that strengthen conceptual retention and student engagement.`,
+        dos: ['Use comparative connectors: "whereas", "followed by", "significantly".', 'Cite exact percentages/numbers from the prompt.'],
+        donts: ['Avoid personal opinions ("I think...").', 'Do not invent facts outside the given data.']
+      }
+    };
+
+    let activeWritingKey = 'descriptive';
+    let writingRubricMode = 'model';
+
+    function initWritingArchitect() {
+      const bar = document.getElementById('writingFormatBar');
+      bar.innerHTML = Object.keys(writingFormats).map(k => `
+        <button onclick="selectWritingFmt('${k}')" data-wfmt="${k}" class="w-fmt-btn px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+          k === activeWritingKey ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-400'
+        }">${writingFormats[k].label}</button>
+      `).join('');
+      selectWritingFmt('descriptive', false);
+    }
+
+    function selectWritingFmt(key, sound = true) {
+      if (sound) playTone('click');
+      activeWritingKey = key;
+      const f = writingFormats[key];
+      document.querySelectorAll('.w-fmt-btn').forEach(b => {
+        b.className = b.dataset.wfmt === key
+          ? 'w-fmt-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-amber-500 text-slate-950'
+          : 'w-fmt-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-400';
+      });
+      document.getElementById('writingFormatHeading').textContent = `${f.label.toUpperCase()} STUDIO`;
+      document.getElementById('writingTargetWords').textContent = f.target;
+      document.getElementById('writingExamTip').textContent = f.tip;
+      document.getElementById('writingStructurePills').innerHTML = f.blocks.map(bl => `
+        <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-500/30 text-[11px] font-mono text-amber-200">${bl}</span>
+      `).join('');
+      document.getElementById('writingTextArea').value = f.template;
+      updateWritingTelemetry();
+      renderWritingRubric();
+    }
+
+    function updateWritingTelemetry() {
+      const txt = document.getElementById('writingTextArea').value.trim();
+      const count = txt ? txt.split(/\s+/).length : 0;
+      const target = writingFormats[activeWritingKey].target;
+      document.getElementById('writingWordCount').textContent = count;
+      const pct = Math.min(100, Math.round((count / target) * 100));
+      document.getElementById('writingGaugePct').textContent = `${pct}%`;
+      document.getElementById('writingGaugeBar').style.width = `${pct}%`;
+    }
+
+    function resetWritingTemplate() {
+      playTone('click');
+      document.getElementById('writingTextArea').value = writingFormats[activeWritingKey].template;
+      updateWritingTelemetry();
+      showToast('Template Loaded', 'Full-marks CBSE structure restored.', '✍️');
+    }
+
+    function toggleWritingRubric(mode) {
+      playTone('click');
+      writingRubricMode = mode;
+      document.getElementById('btnViewModel').className = mode === 'model' ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500 text-slate-950' : 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400';
+      document.getElementById('btnViewPitfalls').className = mode === 'pitfalls' ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-rose-500 text-white' : 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400';
+      renderWritingRubric();
+    }
+
+    function renderWritingRubric() {
+      const f = writingFormats[activeWritingKey];
+      const box = document.getElementById('writingRubricBox');
+      if (writingRubricMode === 'model') {
+        box.className = 'p-4 rounded-xl bg-slate-950 border border-emerald-500/30 text-xs space-y-2';
+        box.innerHTML = `<div class="font-mono font-bold text-emerald-400 uppercase">✅ Full-Marks Checklist</div><ul class="list-disc pl-4 space-y-1.5 text-slate-300">${f.dos.map(d => `<li>${d}</li>`).join('')}</ul>`;
+      } else {
+        box.className = 'p-4 rounded-xl bg-slate-950 border border-rose-500/30 text-xs space-y-2';
+        box.innerHTML = `<div class="font-mono font-bold text-rose-400 uppercase">⚠️ Common Mistakes to Avoid</div><ul class="list-disc pl-4 space-y-1.5 text-slate-300">${f.donts.map(d => `<li>${d}</li>`).join('')}</ul>`;
+      }
+    }
+
+    function copyWritingText() {
+      const area = document.getElementById('writingTextArea');
+      area.select();
+      document.execCommand('copy');
+      playTone('success');
+      addXP(20, 'Writing');
+      showToast('Copied!', 'Draft copied to clipboard (+20 XP).', '📋');
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. MODULE 6: SPEAKING SKILLS & ASL STUDIO
+    // -----------------------------------------------------------------------
+    const aslPrompts = [
+      { cat: 'EXTEMPORE // 1 MINUTE', title: 'Should AI Tutors Replace Traditional Classrooms?', cues: 'Cue 1: Instant 24/7 personalized feedback • Cue 2: Missing human empathy & peer teamwork • Cue 3: Balanced hybrid future.' },
+      { cat: 'VALUE SPEECH // 1 MINUTE', title: 'Lessons from "The Road Not Taken" in Student Life', cues: 'Cue 1: Choosing unconventional streams or skills • Cue 2: Taking ownership of decisions • Cue 3: Courage over conformity.' },
+      { cat: 'SOCIAL ISSUE // 1 MINUTE', title: 'Digital Detox: Reclaiming Focus in the Age of Short Videos', cues: 'Cue 1: Impact of constant notifications on deep reading • Cue 2: Simple daily screen-free habits • Cue 3: Mindful tech use.' },
+      { cat: 'ROLEPLAY // EXPO PITCH', title: 'Pitching LEXICON-9 to a School Principal & Expo Judges', cues: 'Cue 1: Problem with boring grammar rote learning • Cue 2: How physics visuals & games boost retention • Cue 3: Live demo invite.' }
+    ];
+
+    let aslSeconds = 60, aslInterval = null;
+    let micStream = null, micAnimId = null;
+
+    function initSpeakingStudio() {
+      const bars = document.getElementById('micVisualizerBars');
+      bars.innerHTML = Array.from({ length: 18 }, () => `<div class="mic-bar w-2 bg-teal-400/40 rounded-full transition-all duration-75" style="height: 16%;"></div>`).join('');
+      spinSpeakingPrompt(false);
+    }
+
+    function spinSpeakingPrompt(sound = true) {
+      if (sound) playTone('click');
+      const p = aslPrompts[Math.floor(Math.random() * aslPrompts.length)];
+      document.getElementById('aslCategoryBadge').textContent = p.cat;
+      document.getElementById('aslTopicTitle').textContent = p.title;
+      document.getElementById('aslCuePoints').textContent = p.cues;
+    }
+
+    function startAslTimer() {
+      playTone('click');
+      clearInterval(aslInterval);
+      aslInterval = setInterval(() => {
+        aslSeconds = Math.max(0, aslSeconds - 1);
+        const mins = String(Math.floor(aslSeconds / 60)).padStart(2, '0');
+        const secs = String(aslSeconds % 60).padStart(2, '0');
+        document.getElementById('aslTimerDisplay').textContent = `${mins}:${secs}`;
+        document.getElementById('aslTimerBar').style.width = `${(aslSeconds / 60) * 100}%`;
+
+        if (aslSeconds > 45) document.getElementById('aslPacingPhase').textContent = 'PHASE 1: STRONG OPENING HOOK';
+        else if (aslSeconds > 15) document.getElementById('aslPacingPhase').textContent = 'PHASE 2: KEY ARGUMENTS & EXAMPLES';
+        else if (aslSeconds > 0) document.getElementById('aslPacingPhase').textContent = 'PHASE 3: POWERFUL CONCLUSION';
+        else {
+          clearInterval(aslInterval);
+          playTone('success');
+          document.getElementById('aslPacingPhase').textContent = 'TIME COMPLETE! WELL SPOKEN!';
+        }
+      }, 1000);
+    }
+
+    function resetAslTimer() {
+      playTone('click');
+      clearInterval(aslInterval);
+      aslSeconds = 60;
+      document.getElementById('aslTimerDisplay').textContent = '01:00';
+      document.getElementById('aslTimerBar').style.width = '100%';
+      document.getElementById('aslPacingPhase').textContent = 'READY (0-15s Hook • 15-45s Points • 45-60s Conclusion)';
+    }
+
+    async function toggleMicMeter() {
+      playTone('click');
+      const btn = document.getElementById('micToggleBtn');
+      if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+        cancelAnimationFrame(micAnimId);
+        btn.textContent = '🎙️ Enable Mic Test';
+        document.getElementById('micStatusText').textContent = 'Microphone stopped.';
+        return;
+      }
+
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const src = ctx.createMediaStreamSource(micStream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 64;
+        src.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const barEls = document.querySelectorAll('.mic-bar');
+
+        btn.textContent = '⏹ Stop Mic';
+        document.getElementById('micStatusText').textContent = 'Live Mic Active — Speak clearly to test voice projection!';
+
+        const loop = () => {
+          if (!micStream) return;
+          analyser.getByteFrequencyData(data);
+          barEls.forEach((b, i) => {
+            const val = data[i % data.length] || 15;
+            const hPct = Math.max(14, Math.min(100, Math.round((val / 255) * 100)));
+            b.style.height = `${hPct}%`;
+            b.className = hPct > 65 ? 'mic-bar w-2 bg-emerald-400 rounded-full' : 'mic-bar w-2 bg-teal-400 rounded-full';
+          });
+          micAnimId = requestAnimationFrame(loop);
+        };
+        loop();
+      } catch (err) {
+        document.getElementById('micStatusText').textContent = 'Mic permission unavailable in preview sandbox — use the 60s timer above to practice!';
+        showToast('Mic Sandbox Notice', 'Practice with the 60s timer or open in full browser tab for live mic.', '🎙️');
+      }
+    }
+
+    function completeSpeakingSession() {
+      playTone('success');
+      addXP(50, 'Speaking');
+      showToast('ASL Practice Logged!', '+50 XP awarded for Speaking Fluency.', '🎙️');
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. MODULE 7: OFFLINE QR POSTER MODAL, IMAGE UPLOAD & TELEMETRY
+    // -----------------------------------------------------------------------
+    function getSafeAppUrl() {
+      const input = document.getElementById('expoUrlInput');
+      if (input && input.value.trim()) return input.value.trim();
+      const loc = window.location.href.split('#')[0];
+      return (loc.startsWith('http://') || loc.startsWith('https://')) ? loc : 'https://lexicon-9.netlify.app';
+    }
+
+    function syncAllQrCodes() {
+      const url = getSafeAppUrl();
+      const title = (document.getElementById('expoTitleInput')?.value || 'LEXICON-9').trim();
+      const sub = (document.getElementById('expoSubInput')?.value || 'Class IX English Command Center • Expo').trim();
+
+      document.getElementById('modalPosterTitle').textContent = title;
+      document.getElementById('modalPosterSubtitle').textContent = sub;
+      document.getElementById('modalPosterUrlText').textContent = url;
+
+      PureQR.drawToCanvas(document.getElementById('inlineQrCanvas'), url);
+      PureQR.drawToCanvas(document.getElementById('modalQrCanvas'), url);
+    }
+
+    function openPosterModal() {
+      playTone('click');
+      syncAllQrCodes();
+      document.getElementById('posterPreviewModal').classList.remove('hidden');
+    }
+
+    function closePosterModal() {
+      playTone('click');
+      document.getElementById('posterPreviewModal').classList.add('hidden');
+    }
+
+    function downloadQrOnlyPng() {
+      playTone('click');
+      syncAllQrCodes();
+      const canvas = document.getElementById('modalQrCanvas');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'LEXICON-9-QR-Code.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      playTone('success');
+      showToast('QR PNG Saved', 'High-resolution QR code downloaded.', '⬇️');
+    }
+
+    function downloadFullPosterPng() {
+      playTone('click');
+      syncAllQrCodes();
+      const qrCanvas = document.getElementById('modalQrCanvas');
+      const poster = document.createElement('canvas');
+      poster.width = 800;
+      poster.height = 1060;
+      const ctx = poster.getContext('2d');
+
+      // Deep Navy Background + Cyan Frame
+      ctx.fillStyle = '#060913';
+      ctx.fillRect(0, 0, 800, 1060);
+      ctx.strokeStyle = '#06b6d4';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(28, 28, 744, 1004);
+
+      const title = document.getElementById('modalPosterTitle').textContent;
+      const sub = document.getElementById('modalPosterSubtitle').textContent;
+      const url = document.getElementById('modalPosterUrlText').textContent;
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 22px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('SCAN WITH PHONE CAMERA TO LAUNCH', 400, 115);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 62px sans-serif';
+      ctx.fillText(title, 400, 195);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '24px sans-serif';
+      ctx.fillText(sub, 400, 245);
+
+      // White QR Card Backing
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(190, 300, 420, 420, 28);
+      ctx.fill();
+      ctx.drawImage(qrCanvas, 220, 330, 360, 360);
+
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText('Grammar Lab • Error Arcade • Literature • Writing • ASL', 400, 805);
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '20px monospace';
+      ctx.fillText(url, 400, 865);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '18px monospace';
+      ctx.fillText('CLASS IX ENGLISH INTERACTIVE EXPO SYSTEM', 400, 960);
+
+      const link = document.createElement('a');
+      link.href = poster.toDataURL('image/png');
+      link.download = 'LEXICON-9-Full-Expo-Poster.png';
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
+      playTone('success');
+      showToast('Poster PNG Downloaded!', 'Ready to print on A4 paper for your Expo booth.', '🖼️');
+    }
+
+    function simulateBonusScan() {
+      playTone('success');
+      addXP(100, 'Grammar');
+      document.getElementById('qrScanStatusMsg').textContent = '✅ Decoded Token [LEX9-EXPO-VIP]: +100 Bonus XP Unlocked!';
+      showToast('Expo VIP Token Scanned!', '+100 Bonus XP added to your profile.', '🎁');
+    }
+
+    function handleQrImageUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      playTone('success');
+      addXP(75, 'Literature');
+      document.getElementById('qrScanStatusMsg').textContent = `✅ Image "${file.name}" verified! Expo Challenge Token redeemed (+75 XP).`;
+      showToast('QR Image Verified!', '+75 XP awarded from uploaded QR token.', '📷');
+    }
+
+    function renderTelemetry() {
+      const svg = document.getElementById('radarChartSvg');
+      const labels = Object.keys(appState.skills);
+      const vals = Object.values(appState.skills);
+      const cx = 140, cy = 125, maxR = 82, n = labels.length;
+
+      let polys = '';
+      [0.33, 0.66, 1].forEach(s => {
+        const pts = labels.map((_, i) => {
+          const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+          return `${cx + Math.cos(a) * maxR * s},${cy + Math.sin(a) * maxR * s}`;
+        }).join(' ');
+        polys += `<polygon points="${pts}" fill="none" stroke="#1e293b" stroke-width="1"/>`;
+      });
+
+      let axes = '', dPts = [];
+      labels.forEach((lbl, i) => {
+        const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+        axes += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(a) * maxR}" y2="${cy + Math.sin(a) * maxR}" stroke="#1e293b"/>`;
+        axes += `<text x="${cx + Math.cos(a) * (maxR + 20)}" y="${cy + Math.sin(a) * (maxR + 16)}" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="monospace">${lbl}</text>`;
+        const r = (vals[i] / 100) * maxR;
+        dPts.push(`${cx + Math.cos(a) * r},${cy + Math.sin(a) * r}`);
+      });
+
+      svg.innerHTML = `${polys}${axes}<polygon points="${dPts.join(' ')}" fill="rgba(6,182,212,0.28)" stroke="#06b6d4" stroke-width="2"/>`;
+
+      document.getElementById('skillBarsBox').innerHTML = Object.entries(appState.skills).map(([k, v]) => `
+        <div>
+          <div class="flex justify-between text-[11px] font-mono mb-0.5"><span class="text-slate-300">${k}</span><span class="text-cyan-300 font-bold">${v}%</span></div>
+          <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400" style="width:${v}%"></div></div>
+        </div>
+      `).join('');
+
+      renderLeaderboard();
+    }
+
+    function addLeaderboardEntry() {
+      const name = document.getElementById('lbNameInput').value.trim();
+      const role = document.getElementById('lbRoleInput').value.trim() || 'Expo Visitor';
+      if (!name) {
+        playTone('error');
+        showToast('Enter Name', 'Type a student or judge name to log your score.', '⚠️');
+        return;
+      }
+      appState.leaderboard.push({ name, role, xp: appState.xp });
+      appState.leaderboard.sort((a, b) => b.xp - a.xp);
+      document.getElementById('lbNameInput').value = '';
+      document.getElementById('lbRoleInput').value = '';
+      playTone('success');
+      renderLeaderboard();
+      showToast('Logged to Hall of Fame!', `${name} added with ${appState.xp} XP.`, '🏆');
+    }
+
+    function renderLeaderboard() {
+      document.getElementById('lbTableBody').innerHTML = appState.leaderboard.slice(0, 6).map((e, i) => `
+        <tr>
+          <td class="py-1.5 px-2 font-mono font-bold text-amber-400">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1)}</td>
+          <td class="py-1.5 px-2 font-semibold text-white">${e.name}</td>
+          <td class="py-1.5 px-2 font-mono text-slate-400">${e.role}</td>
+          <td class="py-1.5 px-2 text-right font-mono font-bold text-emerald-400">${e.xp}</td>
+        </tr>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. BOOTSTRAP ON LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener('resize', () => {
+      if (appState.activeModule === 'grammar') resizeSimCanvas();
+    });
+
+    window.onload = function () {
+      const autoUrl = window.location.href.split('#')[0];
+      if (autoUrl.startsWith('http://') || autoUrl.startsWith('https://')) {
+        document.getElementById('expoUrlInput').value = autoUrl;
+      }
+      initGrammarLab();
+      resizeSimCanvas();
+      renderSimLoop();
+      initLiteratureCompanion();
+      initPoeticStudio();
+      initWritingArchitect();
+      initSpeakingStudio();
+      syncAllQrCodes();
+      renderTelemetry();
+    };
+  </script>
+</body>
+</html>
